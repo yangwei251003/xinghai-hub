@@ -1,0 +1,154 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px">
+    <!-- ============ 渐变头图 ============ -->
+    <view class="hero">
+        <view class="blob b1"></view>
+        <view class="blob b2"></view>
+        <view class="blob b3"></view>
+
+        <view class="hero-top">
+            <view class="row gap8">
+                <view class="logo">{{company.logoText}}</view>
+                <view>
+                    <view class="co">{{company.name}}</view>
+                    <view class="co-sub">{{company.sub}} · {{company.quarter}}</view>
+                </view>
+            </view>
+            <view class="bell press" bindtap="goMessages">
+                <image class="ico" src="/assets/ui/bell-w.png" />
+                <view class="dot" wx:if="{{unread > 0}}"></view>
+            </view>
+        </view>
+
+        <view class="greet">
+            <view class="greet-hi">{{greeting}}，{{user.name}}</view>
+            <view class="greet-sub">{{company.slogan}}</view>
+        </view>
+
+        <view class="hero-stats">
+            <view class="hs press" bindtap="goRecords">
+                <view class="hs-num num">{{f.num(user.available)}}</view>
+                <view class="hs-label">可用积分</view>
+            </view>
+            <view class="hs-line"></view>
+            <view class="hs press" bindtap="goRecords">
+                <view class="hs-num num">{{stats.joinedCount || 0}}</view>
+                <view class="hs-label">已报名活动</view>
+            </view>
+            <view class="hs-line"></view>
+            <view class="hs press" bindtap="goLeaderboard">
+                <view class="hs-num num">{{stats.myRank}}<text class="hs-unit">/ {{stats.totalPeople}}</text></view>
+                <view class="hs-label">本季度排名</view>
+            </view>
+        </view>
+    </view>
+
+    <!-- ============ 公告滚动条 ============ -->
+    <view class="ann press" wx:if="{{announcements.length}}" bindtap="goAnnounce">
+        <view class="ann-badge">
+            <image class="ico-xs" src="/assets/ui/bell-brand.png" />
+            <text>公告</text>
+        </view>
+        <swiper class="ann-swiper" vertical autoplay circular interval="3600" duration="520" bindchange="onAnnChange">
+            <swiper-item wx:for="{{announcements}}" wx:key="id">
+                <view class="ann-item ell">{{item.title}}</view>
+            </swiper-item>
+        </swiper>
+        <view class="ann-more">
+            <image class="ico-xs" src="/assets/ui/arrow-soft.png" />
+        </view>
+    </view>
+
+    <!-- ============ 分类 ============ -->
+    <scroll-view class="cats" scroll-x enable-flex show-scrollbar="{{false}}">
+        <view class="cat {{cat === item ? 'on' : ''}}" wx:for="{{cats}}" wx:key="*this" data-cat="{{item}}" bindtap="switchCat">{{item}}</view>
+        <view class="cat {{onlyMine ? 'on' : ''}}" bindtap="toggleMine">
+            <image class="ico-xs" src="/assets/ui/check-{{onlyMine ? 'w' : 'brand'}}.png" />
+            <text>我报名的</text>
+        </view>
+    </scroll-view>
+
+    <!-- ============ 热门活动 ============ -->
+    <block wx:if="{{hot.length}}">
+        <view class="sec">
+            <view class="sec-t">热门活动</view>
+            <view class="sec-more">按报名热度</view>
+        </view>
+        <swiper class="hot-swiper" autoplay circular interval="4200" duration="520" previous-margin="32rpx" next-margin="72rpx">
+            <swiper-item wx:for="{{hot}}" wx:key="id">
+            <view class="hot-card {{item.grad}} press" data-id="{{item.id}}" bindtap="goActivity">
+                <view class="hot-tex"></view>
+                <image class="hot-icon" src="/assets/ui/{{item.icon}}-w.png" />
+                <view class="hot-top">
+                    <view class="tag tag-solid">{{item.cat}}</view>
+                    <view class="hot-points">+{{item.points}} 积分</view>
+                </view>
+                <view class="hot-body">
+                    <view class="hot-title">{{item.title}}</view>
+                    <view class="hot-sub ell">{{item.subtitle}}</view>
+                    <view class="hot-meta">
+                        <image class="ico-xs" src="/assets/ui/calendar-w.png" />
+                        <text>{{item.dateText}}</text>
+                        <view class="dot-sep"></view>
+                        <text>已报 {{item.joined}}/{{item.capacity}}</text>
+                    </view>
+                </view>
+            </view>
+            </swiper-item>
+        </swiper>
+    </block>
+
+    <!-- ============ 活动列表 ============ -->
+    <view class="culture" bindtap="nextQuote">
+        <view class="mark">星</view>
+        <view class="flex1">
+            <view class="q">{{mot.quote.text}}</view>
+            <view class="from">{{mot.quote.from}}</view>
+        </view>
+        <view class="swap">换一句</view>
+    </view>
+
+    <view class="sec">
+        <view class="sec-t">{{cat === '全部' ? '全部活动' : cat + '活动'}}</view>
+        <view class="sec-more">{{filtered.length}} 个</view>
+    </view>
+
+    <view class="list">
+        <view class="act press" wx:for="{{filtered}}" wx:key="id" data-id="{{item.id}}" bindtap="goActivity">
+            <view class="act-cover {{item.grad}}">
+                <view class="act-tex"></view>
+                <image class="act-icon" src="/assets/ui/{{item.icon}}-w.png" />
+                <view class="act-cover-top">
+                    <view class="tag tag-solid">
+                        <view class="live-dot" wx:if="{{item.status === 'open'}}"></view>
+                        <text>{{item.status === 'open' ? '报名中' : '即将开始'}}</text>
+                    </view>
+                    <view class="act-pts">+{{item.points}}<text class="act-pts-u"> 积分</text></view>
+                </view>
+                <view class="act-date">{{item.dateText}}</view>
+            </view>
+            <view class="act-body">
+                <view class="act-title ell-2">{{item.title}}</view>
+                <view class="act-meta">
+                    <image class="ico-xs" src="/assets/ui/pin-soft.png" />
+                    <text class="ell">{{item.place}}</text>
+                </view>
+                <view class="act-foot">
+                    <view class="act-bar">
+                        <view class="bar"><view class="bar-in" style="width:{{item.percent}}%"></view></view>
+                        <text class="act-bar-t">{{item.joined}}/{{item.capacity}} 人已报名</text>
+                    </view>
+                    <view class="act-btn {{item.joinedByMe ? 'done' : ''}}">{{item.joinedByMe ? '已报名' : '报名'}}</view>
+                </view>
+            </view>
+        </view>
+
+        <view class="empty" wx:if="{{!filtered.length}}">
+            <image src="/assets/ui/empty-soft.png" />
+            <text class="empty-t">这个分类下暂时没有活动</text>
+        </view>
+    </view>
+
+    <view class="foot-note">{{company.name}} · 员工成长中心　模板 v1.0</view>
+</view>

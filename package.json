@@ -1,0 +1,11 @@
+{
+  "name": "xinghai-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local fictional employee activities and growth-center template",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tools/test-core.js",
+    "build": "node tools/sync-core.js && node tools/build-standalone.js && node tools/build-minitool.js"
+  }
+}

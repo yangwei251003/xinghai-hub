@@ -1,0 +1,58 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px" wx:if="{{r}}">
+    <nav-bar title="奖品详情" theme="dark" solid="{{true}}" />
+
+    <view class="rd-thumb {{r.grad}}">
+        <image class="wm" src="/assets/ui/{{r.icon}}-w.png" />
+        <image class="main" src="/assets/ui/{{r.icon}}-w.png" />
+        <view class="tag tag-solid rd-cat">{{r.cat}}</view>
+        <view class="rd-hot" wx:if="{{r.hot}}">热门兑换</view>
+    </view>
+
+    <view class="rd-head">
+        <view class="rd-name">{{r.name}}</view>
+        <view class="between rd-price">
+            <view class="rw-pts num">{{f.num(r.points)}}<text class="rw-pts-u">积分</text></view>
+            <view class="t-sm">库存 <text class="{{r.stock > 5 ? '' : 'low'}}">{{r.stock}}</text> / {{r.total}} 件</view>
+        </view>
+        <view class="bar rd-bar"><view class="bar-in" style="width:{{r.percent}}%"></view></view>
+        <view class="t-xs" style="margin-top:10rpx">已兑换 {{r.total - r.stock}} 件 · 库存实时更新</view>
+    </view>
+
+    <view class="ad-sec">
+        <view class="t">奖品说明</view>
+        <view class="ad-intro">{{r.desc}}</view>
+    </view>
+
+    <view class="ad-sec">
+        <view class="t">兑换须知</view>
+        <view class="ad-intro notice-list">
+            <view class="notice-li" wx:for="{{r.rules}}" wx:key="*this">
+                <image class="ico-xs" src="/assets/ui/check-brand.png" />
+                <text>{{item}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="ad-sec">
+        <view class="t">领取方式</view>
+        <view class="ad-info" style="margin:0">
+            <view class="ad-info-row"><text class="k">地点</text><text class="v">{{r.pickup}}</text></view>
+            <view class="ad-info-row"><text class="k">有效期</text><text class="v">兑换后 {{r.valid}} 内有效</text></view>
+            <view class="ad-info-row"><text class="k">凭证</text><text class="v">8 位兑换码，在「兑换记录」中查看</text></view>
+        </view>
+    </view>
+
+    <view class="rd-space"></view>
+
+    <view class="ad-cta rd-cta">
+        <view class="pts">
+            <view class="v num">{{f.num(me.available)}}</view>
+            <view class="l">我的可用积分</view>
+        </view>
+        <view class="btn {{r.soldOut ? 'btn-soft' : 'btn-primary'}} flex1" bindtap="redeem">
+            {{r.soldOut ? '已兑完' : (!enough ? '积分不足' : '立即兑换')}}
+        </view>
+    </view>
+</view>

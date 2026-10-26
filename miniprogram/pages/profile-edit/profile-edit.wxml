@@ -1,0 +1,67 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="基本信息" theme="dark" solid="{{true}}" />
+
+    <view class="card av-card">
+        <view class="row gap12">
+            <view class="avatar {{form.avatarGrad}} big">{{form.avatarText || '·'}}</view>
+            <view class="flex1">
+                <view class="av-t">头像与标识色</view>
+                <view class="t-xs av-h">姓名首字将作为头像，正式版可接入企业通讯录头像</view>
+            </view>
+        </view>
+        <view class="chip-row av-grads">
+            <view class="grad-dot {{form.avatarGrad === item ? 'on' : ''}} {{item}}" wx:for="{{grads}}" wx:key="*this" data-grad="{{item}}" bindtap="pickGrad"></view>
+        </view>
+    </view>
+
+    <view class="form-card">
+        <view class="form-row">
+            <text class="k">姓名</text>
+            <input class="v" value="{{form.name}}" data-field="name" bindinput="onInput" maxlength="12" placeholder="请输入姓名" />
+        </view>
+        <view class="form-row">
+            <text class="k">部门</text>
+            <input class="v" value="{{form.dept}}" data-field="dept" bindinput="onInput" maxlength="16" placeholder="例如：产品设计部" />
+        </view>
+        <view class="form-row">
+            <text class="k">职位</text>
+            <input class="v" value="{{form.title}}" data-field="title" bindinput="onInput" maxlength="16" placeholder="例如：交互设计师" />
+        </view>
+        <view class="form-row">
+            <text class="k">工号</text>
+            <input class="v" value="{{form.empNo}}" disabled />
+        </view>
+        <view class="form-row">
+            <text class="k">工位</text>
+            <input class="v" value="{{form.location}}" data-field="location" bindinput="onInput" maxlength="30" placeholder="例如：上海 · 星海大厦 12F" />
+        </view>
+        <view class="form-row">
+            <text class="k">手机</text>
+            <input class="v" value="{{form.phone}}" data-field="phone" bindinput="onInput" maxlength="20" />
+        </view>
+        <view class="form-row">
+            <text class="k">邮箱</text>
+            <input class="v" value="{{form.email}}" data-field="email" bindinput="onInput" maxlength="40" />
+        </view>
+    </view>
+
+    <view class="form-card mt12">
+        <view class="form-row form-row-top">
+            <text class="k">简介</text>
+            <textarea class="v area" value="{{form.bio}}" data-field="bio" bindinput="onInput" maxlength="80" auto-height placeholder="一句话介绍自己" />
+        </view>
+        <view class="form-row">
+            <text class="k">标签</text>
+            <input class="v" value="{{form.tags}}" data-field="tags" bindinput="onInput" placeholder="用、分隔，例如：设计、徒步" />
+        </view>
+    </view>
+
+    <view class="privacy-note" style="margin:24rpx 32rpx 0">
+        <image class="ico-xs" src="/assets/ui/shield-soft.png" />
+        <text>姓名、部门、职位、工位与简介会展示在你的公开主页；手机与邮箱仅管理员可见。</text>
+    </view>
+
+    <view class="save-wrap">
+        <view class="btn btn-primary btn-block" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+    </view>
+</view>

@@ -1,0 +1,79 @@
+.ad-title {
+    margin-top: 16rpx;
+    color: #fff;
+    font-size: 48rpx;
+    font-weight: 700;
+    letter-spacing: -1rpx;
+    line-height: 1.3;
+}
+
+.ad-sub {
+    margin-top: 10rpx;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 24rpx;
+}
+
+.ad-hero-text .cat {
+    display: inline-flex;
+    height: 44rpx;
+    padding: 0 20rpx;
+    align-items: center;
+    border: 2rpx solid rgba(255, 255, 255, 0.3);
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 21rpx;
+    backdrop-filter: blur(12rpx);
+}
+
+.ad-info-row .ico {
+    width: 38rpx;
+    height: 38rpx;
+    flex-shrink: 0;
+}
+
+.host-name {
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.host-sub {
+    margin-top: 4rpx;
+    color: var(--ink-3);
+    font-size: 21rpx;
+}
+
+.notice-list {
+    color: var(--ink-2);
+    font-size: 25rpx;
+}
+
+.notice-li {
+    display: flex;
+    margin-bottom: 12rpx;
+    align-items: flex-start;
+    gap: 12rpx;
+    line-height: 1.6;
+}
+
+.notice-li:last-child {
+    margin-bottom: 0;
+}
+
+.notice-li image {
+    margin-top: 8rpx;
+}
+
+.ad-cta .btn {
+    height: 92rpx;
+    font-size: 30rpx;
+}
+
+.tl-item .flex1 {
+    min-width: 0;
+}
+
+/* 小程序里最后一个日程不需要连接线 */
+.tl-item:last-child::before {
+    display: none;
+}

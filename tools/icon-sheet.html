@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>icon sheet</title>
+<style>
+  body{margin:0;background:#F5F3FF;font-family:system-ui;padding:24px}
+  .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:18px}
+  .cell{background:#fff;border-radius:14px;padding:10px 6px 6px;text-align:center;box-shadow:0 2px 10px rgba(109,74,255,.08)}
+  .cell img{width:34px;height:34px}
+  .cell b{display:block;font-size:10px;color:#5B5478;margin-top:4px;font-weight:500}
+  h3{margin:20px 0 10px;font-size:13px;color:#1C1933}
+  .dark{background:#1C1933;border-radius:16px;padding:14px}
+  .dark .cell{background:#2A2444}
+  .dark .cell b{color:#C9C2E4}
+</style>
+</head>
+<body>
+<h3>Tab icons (off / on)</h3>
+<div class="grid" id="tabs"></div>
+<h3>UI icons — ink</h3>
+<div class="grid" id="ink"></div>
+<div class="dark"><h3 style="color:#fff">UI icons — white on dark</h3><div class="grid" id="white"></div></div>
+<script>
+const tab=['home','chat','gift','user'];
+const ui=['bell','search','calendar','clock','pin','star','trophy','chart','check','plus','arrow','close','heart','comment','share','settings','wallet','users','doc','download','edit','qr','shield','sparkle','medal','camera','briefcase','fire','filter','empty','giftCard'];
+const base='../miniprogram/assets/';
+document.getElementById('tabs').innerHTML=tab.map(n=>`<div class="cell"><img src="${base}tab/${n}-off.png"><b>${n}</b></div>`).join('')+tab.map(n=>`<div class="cell"><img src="${base}tab/${n}-on.png"><b>${n} on</b></div>`).join('');
+document.getElementById('ink').innerHTML=ui.map(n=>`<div class="cell"><img src="${base}ui/${n}-ink.png"><b>${n}</b></div>`).join('');
+document.getElementById('white').innerHTML=ui.map(n=>`<div class="cell"><img src="${base}ui/${n}-w.png"><b>${n}</b></div>`).join('');
+</script>
+</body>
+</html>

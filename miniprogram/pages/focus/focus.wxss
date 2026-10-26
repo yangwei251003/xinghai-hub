@@ -1,0 +1,54 @@
+.nav-streak {
+    color: var(--brand);
+    font-size: 22rpx;
+    font-weight: 600;
+}
+
+/* 用 conic-gradient 画进度环，避免 canvas 兼容问题 */
+.mp-ring {
+    display: flex;
+    width: 440rpx;
+    height: 440rpx;
+    margin-top: 20rpx;
+    align-items: center;
+    border-radius: 50%;
+    justify-content: center;
+}
+
+.mp-ring-in {
+    display: flex;
+    width: 400rpx;
+    height: 400rpx;
+    align-items: center;
+    border-radius: 50%;
+    background: #f6f4ff;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.focus-time {
+    font-size: 88rpx;
+}
+
+.focus-stats .u {
+    margin-left: 2rpx;
+    color: var(--ink-3);
+    font-size: 19rpx;
+    font-weight: 500;
+}
+
+.focus-rec .dot {
+    width: 12rpx;
+    height: 12rpx;
+}
+
+.focus-rec {
+    padding: 18rpx 0;
+}
+
+.todo-empty {
+    padding: 40rpx 0;
+    color: var(--ink-3);
+    font-size: 24rpx;
+    text-align: center;
+}

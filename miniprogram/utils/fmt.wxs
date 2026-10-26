@@ -1,0 +1,50 @@
+/**
+ * WXML 里用到的格式化函数（WXS）
+ * 用法：<wxs module="f" src="/utils/fmt.wxs"></wxs> 然后 {{f.num(x)}}
+ */
+function num(n) {
+    var s = String(n == null ? 0 : n);
+    var neg = s.charAt(0) === '-';
+    if (neg) s = s.slice(1);
+    var out = '';
+    var count = 0;
+    for (var i = s.length - 1; i >= 0; i--) {
+        out = s.charAt(i) + out;
+        count += 1;
+        if (count % 3 === 0 && i > 0) out = ',' + out;
+    }
+    return (neg ? '-' : '') + out;
+}
+
+function pad(n) {
+    return n < 10 ? '0' + n : '' + n;
+}
+
+function rel(ts) {
+    var diff = Date.now() - ts;
+    if (diff < 60000) return '刚刚';
+    if (diff < 3600000) return Math.floor(diff / 60000) + ' 分钟前';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + ' 小时前';
+    var d = new Date(ts);
+    var today = new Date();
+    var y = new Date(today.getTime() - 86400000);
+    if (d.toDateString() === y.toDateString()) {
+        return '昨天 ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+    if (d.getFullYear() === today.getFullYear()) {
+        return pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+function date(ts) {
+    var d = new Date(ts);
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+}
+
+module.exports = {
+    num: num,
+    rel: rel,
+    date: date,
+    pad: pad,
+};

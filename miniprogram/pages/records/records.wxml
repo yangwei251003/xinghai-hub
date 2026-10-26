@@ -1,0 +1,68 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="积分与兑换" theme="dark" solid="{{true}}" />
+
+    <view class="card rec-sum">
+        <view class="between">
+            <view>
+                <view class="rec-label">当前可用积分</view>
+                <view class="rec-val num">{{f.num(me.available)}}</view>
+            </view>
+            <view class="rec-right">
+                <text>累计获得</text>
+                <view class="num">{{f.num(me.history)}}</view>
+            </view>
+        </view>
+        <view class="rec-foot">
+            <text>累计支出 <text class="b">{{f.num(spent)}}</text></text>
+            <text>年度累计 <text class="b">{{f.num(me.year)}}</text></text>
+        </view>
+    </view>
+
+    <view class="seg rec-tabs">
+        <view class="seg-item {{tab === 'logs' ? 'on' : ''}}" data-tab="logs" bindtap="switchTab">积分明细 {{logs.length}}</view>
+        <view class="seg-item {{tab === 'redemptions' ? 'on' : ''}}" data-tab="redemptions" bindtap="switchTab">兑换记录 {{redemptions.length}}</view>
+    </view>
+
+    <!-- 积分明细 -->
+    <view class="card rec-list" wx:if="{{tab === 'logs'}}">
+        <view class="log-item" wx:for="{{logs}}" wx:key="id">
+            <view class="tile sm {{item.plus ? 'g4' : 'g2'}}">
+                <image src="/assets/ui/{{item.plus ? 'sparkle' : 'giftCard'}}-w.png" />
+            </view>
+            <view class="log-main">
+                <view class="log-reason">{{item.reason}}</view>
+                <view class="log-time">{{f.rel(item.time)}}</view>
+            </view>
+            <view>
+                <view class="log-delta {{item.plus ? 'plus' : 'minus'}}">{{item.plus ? '+' : ''}}{{item.delta}}</view>
+                <view class="log-balance">余额 {{f.num(item.balance)}}</view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 兑换记录 -->
+    <view wx:else>
+        <view class="redeem-card" wx:for="{{redemptions}}" wx:key="id">
+            <view class="redeem-top">
+                <view class="tile {{item.grad}}"><image src="/assets/ui/gift-w.png" /></view>
+                <view class="flex1">
+                    <view class="redeem-name">{{item.name}}</view>
+                    <view class="t-xs" style="margin-top:6rpx">{{f.date(item.time)}} · 消耗 {{item.points}} 积分</view>
+                </view>
+                <view class="status-pill {{item.status}}">{{item.statusText}}</view>
+            </view>
+            <view class="redeem-code" wx:if="{{item.status === 'pending'}}">
+                <view class="v">{{item.code}}</view>
+                <view class="h">
+                    <text>有效期至 {{f.date(item.expire)}} · {{item.pickup}}</text>
+                    <view class="copy-btn" data-code="{{item.code}}" bindtap="copyCode">复制</view>
+                </view>
+            </view>
+            <view class="t-xs redeem-done" wx:else>已于 {{f.date(item.usedAt || item.time)}} 在{{item.pickup}}完成领取</view>
+        </view>
+    </view>
+
+    <view class="foot-note">积分不清零 · 年度积分每年 12.31 换算为成长里程</view>
+</view>

@@ -1,0 +1,106 @@
+.rd-thumb {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    height: 392rpx;
+    margin: 0 32rpx;
+    align-items: center;
+    border-radius: 40rpx;
+    justify-content: center;
+    box-shadow: 0 28rpx 64rpx rgba(83, 51, 190, 0.2);
+}
+
+.rd-thumb .wm {
+    position: absolute;
+    right: -48rpx;
+    bottom: -60rpx;
+    width: 340rpx;
+    height: 340rpx;
+    opacity: 0.14;
+}
+
+.rd-thumb .main {
+    width: 152rpx;
+    height: 152rpx;
+}
+
+.rd-cat {
+    position: absolute;
+    top: 28rpx;
+    left: 28rpx;
+}
+
+.rd-hot {
+    position: absolute;
+    top: 28rpx;
+    right: 28rpx;
+    padding: 8rpx 18rpx;
+    border-radius: 999rpx;
+    background: rgba(255, 255, 255, 0.92);
+    color: #d9761a;
+    font-size: 20rpx;
+    font-weight: 600;
+}
+
+.rd-head {
+    padding: 36rpx 32rpx 0;
+}
+
+.rd-name {
+    font-size: 42rpx;
+    font-weight: 700;
+    letter-spacing: -0.6rpx;
+    line-height: 1.35;
+}
+
+.rd-price {
+    margin-top: 24rpx;
+}
+
+.rd-price .rw-pts {
+    font-size: 52rpx;
+}
+
+.rd-bar {
+    margin-top: 20rpx;
+    height: 10rpx;
+}
+
+.low {
+    color: #d9761a;
+}
+
+.rd-space {
+    height: 180rpx;
+}
+
+.rd-cta {
+    position: fixed;
+    z-index: 50;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding-bottom: calc(28rpx + env(safe-area-inset-bottom));
+}
+
+.rd-cta .btn {
+    height: 92rpx;
+    font-size: 30rpx;
+}
+
+.notice-list {
+    color: var(--ink-2);
+    font-size: 25rpx;
+}
+
+.notice-li {
+    display: flex;
+    margin-bottom: 12rpx;
+    align-items: flex-start;
+    gap: 12rpx;
+    line-height: 1.6;
+}
+
+.notice-li image {
+    margin-top: 8rpx;
+}

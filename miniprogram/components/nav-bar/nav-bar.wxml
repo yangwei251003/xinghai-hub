@@ -1,0 +1,11 @@
+<view class="nav-ph" wx:if="{{placeholder}}" style="height:calc({{sb}}px + 88rpx)"></view>
+
+<view class="nav {{theme}} {{solid ? 'solid' : ''}} {{overlay ? 'overlay' : ''}}" style="padding-top:{{sb}}px">
+    <view class="nav-inner">
+        <view class="nav-back" wx:if="{{back}}" bindtap="onBack">
+            <view class="nav-chev"></view>
+        </view>
+        <view class="nav-title">{{title}}</view>
+        <view class="nav-right"><slot name="right"></slot></view>
+    </view>
+</view>

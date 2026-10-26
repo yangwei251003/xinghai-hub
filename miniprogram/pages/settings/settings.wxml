@@ -1,0 +1,60 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="设置" theme="dark" solid="{{true}}" />
+
+    <view class="me-sec" style="margin-top:8rpx">
+        <view class="t">演示身份</view>
+        <view class="more">模板演示用</view>
+    </view>
+    <view class="card set-users">
+        <view class="demo-user {{me.id === item.id ? 'on' : ''}}" wx:for="{{users}}" wx:key="id" data-id="{{item.id}}" bindtap="switchUser">
+            <view class="avatar sm {{item.avatarGrad}}">{{item.avatarText}}</view>
+            <view class="flex1">
+                <view class="du-name">{{item.name}}{{item.role === 'admin' ? ' · 管理员' : ' · 员工'}}</view>
+                <view class="du-dept">{{item.dept}} · {{item.title}}</view>
+            </view>
+            <view class="pick"></view>
+        </view>
+    </view>
+    <view class="privacy-note" style="margin:20rpx 32rpx 0">
+        <image class="ico-xs" src="/assets/ui/shield-soft.png" />
+        <text>正式版由企业微信 / 钉钉 / 内部 SSO 登录自动识别身份与角色，这里的切换仅用于模板演示。</text>
+    </view>
+
+    <view class="me-sec"><view class="t">管理</view></view>
+    <view class="menu-list">
+        <view class="menu-item {{isAdmin ? '' : 'dim'}}" bindtap="goAdmin">
+            <image class="ico" src="/assets/ui/settings-brand.png" />
+            <text class="lb">管理控制台</text>
+            <text class="hint">{{isAdmin ? '发通知 · 奖品 · 积分' : '仅管理员可见'}}</text>
+            <view class="chev"></view>
+        </view>
+        <view class="menu-item" bindtap="goHonors">
+            <image class="ico" src="/assets/ui/medal-soft.png" />
+            <text class="lb">我的称号与证书</text>
+            <text class="hint">{{honorCount}} 项</text>
+            <view class="chev"></view>
+        </view>
+        <view class="menu-item" bindtap="goSupport">
+            <image class="ico" src="/assets/ui/chat-soft.png" />
+            <text class="lb">帮助与反馈</text>
+            <view class="chev"></view>
+        </view>
+    </view>
+
+    <view class="me-sec"><view class="t">数据</view></view>
+    <view class="menu-list">
+        <view class="menu-item" bindtap="reset">
+            <image class="ico" src="/assets/ui/download-soft.png" />
+            <text class="lb">重置演示数据</text>
+            <text class="hint">恢复初始状态</text>
+            <view class="chev"></view>
+        </view>
+        <view class="menu-item">
+            <image class="ico" src="/assets/ui/doc-soft.png" />
+            <text class="lb">模板版本</text>
+            <text class="hint">v1.0.0</text>
+        </view>
+    </view>
+
+    <view class="foot-note">星海科技 · 员工成长中心<br />全部数据保存在本机，清除后不可恢复</view>
+</view>

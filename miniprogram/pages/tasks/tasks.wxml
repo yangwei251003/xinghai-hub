@@ -1,0 +1,73 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="任务管理" theme="dark" solid="{{true}}">
+        <view slot="right" class="nav-link" bindtap="openAdd">+ 新建</view>
+    </nav-bar>
+
+    <view class="task-sum">
+        <view class="ts"><view class="v">{{total}}</view><view class="l">全部任务</view></view>
+        <view class="ts"><view class="v">{{doingCount}}</view><view class="l">进行中</view></view>
+        <view class="ts"><view class="v warn">{{overdue}}</view><view class="l">已逾期</view></view>
+    </view>
+
+    <view class="t-xs" style="padding:0 32rpx 8rpx">点按任务即可推进状态：待处理 → 进行中 → 已完成</view>
+
+    <block wx:for="{{groups}}" wx:key="k">
+        <view class="task-group">
+            <view class="t">{{item.l}}</view>
+            <view class="c">{{item.list.length}} · {{item.hint}}</view>
+        </view>
+        <view
+            class="task-card p-{{task.priority}} {{task.status === 'done' ? 'done' : ''}}"
+            wx:for="{{item.list}}"
+            wx:for-item="task"
+            wx:key="id"
+            data-id="{{task.id}}"
+            bindtap="cycle"
+        >
+            <view class="task-main">
+                <view class="task-title">{{task.title}}</view>
+                <view class="task-meta">
+                    <text wx:if="{{task.project}}">{{task.project}} · </text>
+                    <text class="{{task.overdue ? 'late' : ''}}">{{task.overdue ? '已逾期 ' : ''}}{{task.dueText}}</text>
+                    <text class="tag tag-gray" wx:if="{{task.tag}}">{{task.tag}}</text>
+                </view>
+            </view>
+            <view class="task-next"><i></i></view>
+        </view>
+    </block>
+
+    <view class="empty" wx:if="{{!groups.length}}">
+        <image src="/assets/ui/chart-soft.png" />
+        <text class="empty-t">还没有任务，点右上角新建</text>
+    </view>
+
+    <view style="height:40rpx"></view>
+
+    <view class="sheet-mask" wx:if="{{sheetOpen}}" bindtap="closeSheet"></view>
+    <view class="sheet" wx:if="{{sheetOpen}}" catchtap="stop">
+        <view class="sheet-grip"></view>
+        <view class="sheet-title">新建任务</view>
+        <view class="field" style="margin-top:24rpx">
+            <label>任务</label>
+            <input value="{{form.title}}" data-field="title" bindinput="onForm" placeholder="例如：完成积分商城交互稿" />
+        </view>
+        <view class="field">
+            <label>项目</label>
+            <input value="{{form.project}}" data-field="project" bindinput="onForm" placeholder="例如：积分商城" />
+        </view>
+        <view class="field">
+            <label>优先级</label>
+            <view class="chip-row">
+                <view class="chip {{form.priority === item.k ? 'on' : ''}}" wx:for="{{prios}}" wx:key="k" data-k="{{item.k}}" bindtap="pickPrio">{{item.l}}</view>
+            </view>
+        </view>
+        <view class="field">
+            <label>截止日期</label>
+            <input value="{{form.due}}" data-field="due" bindinput="onForm" placeholder="2026-10-30" />
+        </view>
+        <view class="sheet-actions">
+            <view class="btn btn-soft" bindtap="closeSheet">取消</view>
+            <view class="btn btn-primary" bindtap="save">创建</view>
+        </view>
+    </view>
+</view>

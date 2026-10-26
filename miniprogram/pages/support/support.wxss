@@ -1,0 +1,62 @@
+.sup-head {
+    margin: 8rpx 32rpx 24rpx;
+}
+
+.sup-t {
+    font-size: 28rpx;
+    font-weight: 650;
+}
+
+.sup-h {
+    margin-top: 6rpx;
+}
+
+.sup-form {
+    padding: 0 32rpx;
+}
+
+.sup-area {
+    width: 100%;
+    min-height: 220rpx;
+    padding: 22rpx 24rpx;
+    border: 2rpx solid var(--line);
+    border-radius: 22rpx;
+    background: #fff;
+    font-size: 26rpx;
+    line-height: 1.7;
+    box-sizing: border-box;
+}
+
+.sup-input {
+    width: 100%;
+    height: 84rpx;
+    padding: 0 24rpx;
+    border: 2rpx solid var(--line);
+    border-radius: 22rpx;
+    background: #fff;
+    font-size: 26rpx;
+    box-sizing: border-box;
+}
+
+.sup-submit {
+    height: 92rpx;
+    margin-top: 16rpx;
+}
+
+.sup-note {
+    margin-top: 32rpx;
+    padding: 24rpx 28rpx;
+}
+
+.note-t {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+    gap: 10rpx;
+}
+
+.note-body {
+    line-height: 1.8;
+}

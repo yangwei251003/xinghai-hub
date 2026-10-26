@@ -1,0 +1,23 @@
+/* 首页轮播与文化条 */
+.hot-swiper {
+    height: 300rpx;
+}
+
+.hot-swiper .hot-card {
+    margin-left: 32rpx;
+    margin-right: 8rpx;
+    height: 268rpx;
+}
+
+.hot-swiper swiper-item:first-child .hot-card {
+    margin-left: 32rpx;
+}
+
+.culture {
+    margin: 32rpx 32rpx 0;
+}
+
+.culture .swap {
+    padding: 10rpx 20rpx;
+    font-size: 20rpx;
+}

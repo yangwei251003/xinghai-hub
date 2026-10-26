@@ -1,0 +1,69 @@
+/* 通知交流室 · 小程序端差异样式 */
+
+.ph-title {
+    margin-top: 6rpx;
+    font-size: 50rpx;
+    font-weight: 700;
+    letter-spacing: -1rpx;
+}
+
+.bell-light {
+    border-color: rgba(109, 74, 255, 0.12);
+    background: rgba(109, 74, 255, 0.08);
+}
+
+.bell-light .dot {
+    border-color: #fff;
+}
+
+.chat-tip {
+    padding: 8rpx 0 6rpx;
+    color: var(--ink-4);
+    font-size: 20rpx;
+    text-align: center;
+}
+
+.chat-bubble {
+    word-break: break-all;
+}
+
+.chat-bottom-space {
+    height: 170rpx;
+}
+
+/* 底部输入区固定在页面底部（原生 tabBar 之上） */
+.chat-input-bar {
+    position: fixed;
+    z-index: 60;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+}
+
+.emoji-row {
+    position: fixed;
+    z-index: 60;
+    right: 0;
+    bottom: calc(96rpx + env(safe-area-inset-bottom));
+    left: 0;
+    max-height: 0;
+    padding: 0 28rpx;
+    background: rgba(246, 244, 255, 0.96);
+}
+
+.emoji-row.open {
+    max-height: 88rpx;
+    padding: 0 28rpx 20rpx;
+}
+
+.emoji-item {
+    display: flex;
+    width: 64rpx;
+    height: 64rpx;
+    align-items: center;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 32rpx;
+    justify-content: center;
+}

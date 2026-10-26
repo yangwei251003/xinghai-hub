@@ -1,0 +1,83 @@
+.nav-link {
+    color: var(--brand);
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+/* 7 列日历：用 flex 保证兼容性 */
+.cal-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cal-cell {
+    width: 14.285%;
+    height: 88rpx;
+}
+
+.cal-cell .d {
+    font-size: 26rpx;
+}
+
+.cal-cell.today .d {
+    width: 52rpx;
+    height: 52rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cal-dot {
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 50%;
+}
+
+.cal-week text {
+    flex: 1;
+    text-align: center;
+}
+
+.cal-today-btn {
+    padding: 8rpx 20rpx;
+    font-size: 21rpx;
+}
+
+.cal-arrow {
+    width: 56rpx;
+    height: 56rpx;
+}
+
+.tl-body::before {
+    width: 6rpx;
+}
+
+.tl-check {
+    width: 36rpx;
+    height: 36rpx;
+}
+
+/* 弹层表单 */
+.sheet-title {
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.sheet-sub {
+    margin-top: 8rpx;
+    color: var(--ink-3);
+    font-size: 23rpx;
+    line-height: 1.6;
+}
+
+.import-preview {
+    margin-top: 20rpx;
+}
+
+.import-row .tt {
+    font-size: 22rpx;
+}
+
+.import-row .shift {
+    font-size: 18rpx;
+}

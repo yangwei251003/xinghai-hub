@@ -1,0 +1,219 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px">
+    <block wx:if="{{isAdmin}}">
+        <!-- 头部 -->
+        <view class="admin-hero" style="padding-top:calc({{statusBar}}px + 24rpx)">
+            <view class="between">
+                <view>
+                    <view class="admin-badge">ADMIN · 管理员</view>
+                    <view class="admin-title">管理控制台</view>
+                    <view class="admin-sub">{{me.name}} · {{me.dept}}</view>
+                </view>
+                <view class="admin-close" bindtap="switchTab" data-k="overview">
+                    <image class="ico-sm" src="/assets/ui/close-w.png" />
+                </view>
+            </view>
+            <view class="admin-stat">
+                <view class="s"><view class="v num">{{stats.members}}</view><view class="l">在册成员</view></view>
+                <view class="s"><view class="v num">{{stats.pending}}</view><view class="l">待核销</view></view>
+                <view class="s"><view class="v num">{{stats.todayNew}}</view><view class="l">今日新增</view></view>
+            </view>
+        </view>
+
+        <!-- 标签 -->
+        <scroll-view class="admin-tabs" scroll-x enable-flex show-scrollbar="{{false}}">
+            <view class="admin-tab {{tab === item.k ? 'on' : ''}}" wx:for="{{tabs}}" wx:key="k" data-k="{{item.k}}" bindtap="switchTab">{{item.l}}</view>
+        </scroll-view>
+
+        <view class="admin-panel">
+            <!-- ===== 概览 ===== -->
+            <block wx:if="{{tab === 'overview'}}">
+                <view class="card">
+                    <view class="between">
+                        <view class="panel-t">最近兑换</view>
+                        <view class="tag tag-warm">{{stats.pending}} 个待领取</view>
+                    </view>
+                    <view class="member-row" wx:for="{{redemptions}}" wx:key="id">
+                        <view class="tile sm {{item.grad}}"><image src="/assets/ui/gift-w.png" /></view>
+                        <view class="flex1">
+                            <view class="m-name">{{item.name}}</view>
+                            <view class="m-code">{{item.code}}</view>
+                        </view>
+                        <view class="status-pill {{item.status}}">{{item.status === 'pending' ? '待领取' : '已领取'}}</view>
+                    </view>
+                </view>
+
+                <view class="card mt12">
+                    <view class="panel-t" style="margin-bottom:8rpx">成员积分速览</view>
+                    <view class="member-row" wx:for="{{users}}" wx:key="id">
+                        <view class="avatar xs {{item.avatarGrad}}">{{item.avatarText}}</view>
+                        <view class="flex1">
+                            <view class="m-name">{{item.name}}</view>
+                            <view class="m-dept">{{item.dept}}</view>
+                        </view>
+                        <view class="pm">{{f.num(item.available)}}</view>
+                    </view>
+                </view>
+            </block>
+
+            <!-- ===== 发布通知 ===== -->
+            <block wx:if="{{tab === 'notice'}}">
+                <view class="field">
+                    <label>通知形式</label>
+                    <view class="type-grid">
+                        <view class="type-item {{notice.type === item.k ? 'on' : ''}}" wx:for="{{noticeTypes}}" wx:key="k" data-k="{{item.k}}" bindtap="setNoticeType">{{item.l}}</view>
+                    </view>
+                </view>
+                <view class="field">
+                    <label>标题</label>
+                    <input value="{{notice.title}}" data-field="title" bindinput="onNoticeInput" placeholder="例如：2026 秋季员工关怀计划" />
+                </view>
+                <view class="field">
+                    <label>摘要</label>
+                    <input value="{{notice.summary}}" data-field="summary" bindinput="onNoticeInput" placeholder="一句话说明这条通知讲什么" />
+                </view>
+                <view class="field">
+                    <label>正文</label>
+                    <textarea value="{{notice.body}}" data-field="body" bindinput="onNoticeInput" placeholder="支持多段，用空行分段" />
+                </view>
+                <view class="field">
+                    <label>封面配色</label>
+                    <view class="chip-row">
+                        <view class="grad-chip {{notice.grad === item ? 'on' : ''}} {{item}}" wx:for="{{grads}}" wx:key="*this" data-g="{{item}}" bindtap="setNoticeGrad"></view>
+                    </view>
+                </view>
+                <view class="field">
+                    <label>选项</label>
+                    <view class="pin-chip {{notice.pinned ? 'on' : ''}}" bindtap="togglePin">{{notice.pinned ? '★ 已设为置顶公告' : '☆ 设为置顶公告'}}</view>
+                </view>
+                <view class="btn btn-primary btn-block" bindtap="publishNotice">{{submitting ? '发布中…' : '立即发布'}}</view>
+                <view class="privacy-note" style="margin-top:24rpx">
+                    <image class="ico-xs" src="/assets/ui/bell-soft.png" />
+                    <text>发布后会出现在「通知交流室」，并向全部成员推送一条站内消息。</text>
+                </view>
+            </block>
+
+            <!-- ===== 奖品管理 ===== -->
+            <block wx:if="{{tab === 'reward'}}">
+                <view class="field">
+                    <label>奖品名称</label>
+                    <input value="{{reward.name}}" data-field="name" bindinput="onRewardInput" placeholder="例如：星巴克中杯券" />
+                </view>
+                <view class="field">
+                    <label>分类</label>
+                    <view class="chip-row">
+                        <view class="chip {{reward.cat === item ? 'on' : ''}}" wx:for="{{cats}}" wx:key="*this" data-cat="{{item}}" bindtap="setRewardCat">{{item}}</view>
+                    </view>
+                </view>
+                <view class="field-row">
+                    <view class="field">
+                        <label>所需积分</label>
+                        <input type="number" value="{{reward.points}}" data-field="points" bindinput="onRewardInput" />
+                    </view>
+                    <view class="field">
+                        <label>库存数量</label>
+                        <input type="number" value="{{reward.stock}}" data-field="stock" bindinput="onRewardInput" />
+                    </view>
+                </view>
+                <view class="field">
+                    <label>领取地点</label>
+                    <input value="{{reward.pickup}}" data-field="pickup" bindinput="onRewardInput" />
+                </view>
+                <view class="field">
+                    <label>奖品说明</label>
+                    <textarea value="{{reward.desc}}" data-field="desc" bindinput="onRewardInput" placeholder="使用范围、规格、限制条件" />
+                </view>
+                <view class="field">
+                    <label>封面配色</label>
+                    <view class="chip-row">
+                        <view class="grad-chip {{reward.grad === item ? 'on' : ''}} {{item}}" wx:for="{{grads}}" wx:key="*this" data-g="{{item}}" bindtap="setRewardGrad"></view>
+                    </view>
+                </view>
+                <view class="btn btn-primary btn-block" bindtap="saveReward">上架奖品</view>
+
+                <view class="card" style="margin-top:28rpx">
+                    <view class="panel-t" style="margin-bottom:8rpx">当前库存</view>
+                    <view class="member-row" wx:for="{{rewards}}" wx:key="id">
+                        <view class="flex1">
+                            <view class="m-name">{{item.name}}</view>
+                            <view class="m-dept">{{item.cat}} · {{item.points}} 积分</view>
+                        </view>
+                        <view class="pm {{item.stock <= 2 ? 'low' : ''}}">库存 {{item.stock}}</view>
+                    </view>
+                </view>
+            </block>
+
+            <!-- ===== 发放积分 ===== -->
+            <block wx:if="{{tab === 'grant'}}">
+                <view class="field">
+                    <label>选择成员</label>
+                    <view class="card" style="padding:4rpx 28rpx">
+                        <view class="member-row" wx:for="{{users}}" wx:key="id" data-id="{{item.id}}" bindtap="pickUser">
+                            <view class="avatar xs {{item.avatarGrad}}">{{item.avatarText}}</view>
+                            <view class="flex1">
+                                <view class="m-name">{{item.name}}</view>
+                                <view class="m-dept">{{item.dept}}</view>
+                            </view>
+                            <view class="pick {{grant.userId === item.id ? 'on' : ''}}"></view>
+                        </view>
+                    </view>
+                </view>
+                <view class="field-row">
+                    <view class="field">
+                        <label>积分数量</label>
+                        <input type="number" value="{{grant.amount}}" data-field="amount" bindinput="onGrantInput" />
+                    </view>
+                    <view class="field">
+                        <label>快捷</label>
+                        <view class="chip-row">
+                            <view class="chip" data-n="20" bindtap="quickAmount">20</view>
+                            <view class="chip" data-n="50" bindtap="quickAmount">50</view>
+                            <view class="chip" data-n="100" bindtap="quickAmount">100</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="field">
+                    <label>发放理由</label>
+                    <input value="{{grant.reason}}" data-field="reason" bindinput="onGrantInput" placeholder="例如：Q3 季度之星奖励" />
+                </view>
+                <view class="btn btn-primary btn-block" bindtap="grant">确认发放</view>
+                <view class="privacy-note" style="margin-top:24rpx">
+                    <image class="ico-xs" src="/assets/ui/sparkle-soft.png" />
+                    <text>积分会即时到账，并给成员推送一条消息。发放记录不可撤销。</text>
+                </view>
+            </block>
+
+            <!-- ===== 核销 ===== -->
+            <block wx:if="{{tab === 'verify'}}">
+                <view class="card verify-card">
+                    <view class="tile g4" style="margin:0 auto 20rpx"><image src="/assets/ui/qr-w.png" /></view>
+                    <view class="v-title">核销兑换码</view>
+                    <view class="t-sm" style="margin-top:6rpx">输入成员出示的 8 位兑换码</view>
+                    <input class="verify-input" value="{{verifyCode}}" bindinput="onVerifyInput" placeholder="XH-XXXX-XXXX" maxlength="12" />
+                    <view class="btn btn-primary btn-block" style="margin-top:20rpx" bindtap="verify">核销</view>
+                    <view class="verify-result {{verifyOk ? 'ok' : 'err'}}" wx:if="{{verifyResult}}">{{verifyResult}}</view>
+                </view>
+
+                <view class="card mt12">
+                    <view class="panel-t" style="margin-bottom:8rpx">最近兑换</view>
+                    <view class="member-row" wx:for="{{redemptions}}" wx:key="id">
+                        <view class="flex1">
+                            <view class="m-name">{{item.name}}</view>
+                            <view class="m-code">{{item.code}}</view>
+                        </view>
+                        <view class="status-pill {{item.status}}">{{item.status === 'pending' ? '待领取' : '已领取'}}</view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </block>
+
+    <block wx:else>
+        <nav-bar title="管理控制台" theme="dark" solid="{{true}}" />
+        <view class="empty">
+            <image src="/assets/ui/shield-soft.png" />
+            <text class="empty-t">当前身份不是管理员，请到设置切换为管理员</text>
+        </view>
+    </block>
+</view>

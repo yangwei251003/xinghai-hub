@@ -1,0 +1,37 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="待办事项" theme="dark" solid="{{true}}">
+        <view slot="right" class="nav-count">{{open.length}} 项待完成</view>
+    </nav-bar>
+
+    <view class="todo-add">
+        <input class="todo-input" value="{{input}}" bindinput="onInput" bindconfirm="add" confirm-type="done" placeholder="添加一条待办，回车即可" maxlength="60" />
+        <view class="add" bindtap="add">+</view>
+    </view>
+
+    <view class="card" style="margin:0 32rpx;padding:4rpx 32rpx">
+        <view class="todo-row" wx:for="{{open}}" wx:key="id">
+            <view class="todo-check" data-id="{{item.id}}" bindtap="toggle"></view>
+            <view class="todo-text">{{item.text}}</view>
+            <view class="todo-star {{item.important ? 'on' : ''}}" data-id="{{item.id}}" catchtap="star">★</view>
+            <view class="todo-del" data-id="{{item.id}}" catchtap="remove">
+                <image class="ico-xs" src="/assets/ui/close-soft.png" />
+            </view>
+        </view>
+        <view class="todo-empty" wx:if="{{!open.length}}">今天的待办都完成了 🎉</view>
+    </view>
+
+    <block wx:if="{{done.length}}">
+        <view class="me-sec"><view class="t">已完成 {{done.length}}</view></view>
+        <view class="card" style="margin:0 32rpx;padding:4rpx 32rpx;opacity:.72">
+            <view class="todo-row done" wx:for="{{done}}" wx:key="id">
+                <view class="todo-check on" data-id="{{item.id}}" bindtap="toggle"></view>
+                <view class="todo-text">{{item.text}}</view>
+                <view class="todo-del" data-id="{{item.id}}" catchtap="remove">
+                    <image class="ico-xs" src="/assets/ui/close-soft.png" />
+                </view>
+            </view>
+        </view>
+    </block>
+
+    <view style="height:40rpx"></view>
+</view>

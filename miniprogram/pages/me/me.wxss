@@ -1,0 +1,73 @@
+.growth-u {
+    margin-left: 6rpx;
+    color: var(--ink-3);
+    font-size: 22rpx;
+    font-weight: 500;
+}
+
+.lvl-dot {
+    width: 40rpx;
+    height: 40rpx;
+    font-size: 18rpx;
+}
+
+/* 宫格：用 flex 替代 grid，四列 */
+.quick-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.quick {
+    width: 25%;
+}
+
+.quick .tile.sm {
+    width: 68rpx;
+    height: 68rpx;
+    border-radius: 20rpx;
+}
+
+.quick .tile.sm image {
+    width: 36rpx;
+    height: 36rpx;
+}
+
+.n-badge {
+    position: absolute;
+    top: -4rpx;
+    right: 50%;
+    min-width: 28rpx;
+    height: 28rpx;
+    padding: 0 8rpx;
+    border: 3rpx solid #fff;
+    border-radius: 14rpx;
+    background: #ff5d73;
+    color: #fff;
+    font-size: 17rpx;
+    font-weight: 600;
+    line-height: 24rpx;
+    margin-right: -44rpx;
+    text-align: center;
+}
+
+.board-me {
+    border-top: 2rpx dashed var(--line);
+    padding: 18rpx 0;
+}
+
+.honor-mini {
+    width: 264rpx;
+}
+
+.honor-empty {
+    padding: 24rpx;
+    border: 2rpx solid var(--line);
+    border-radius: 28rpx;
+    color: var(--ink-3);
+    font-size: 24rpx;
+}
+
+/* 小程序里 :last-child 边框处理 */
+.menu-item:last-child {
+    border-bottom: none;
+}

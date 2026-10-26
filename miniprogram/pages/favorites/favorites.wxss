@@ -1,0 +1,36 @@
+.nav-link {
+    color: var(--brand);
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.fav-search {
+    height: 76rpx;
+    margin: 0 32rpx 16rpx;
+}
+
+.fav-search input {
+    font-size: 25rpx;
+}
+
+.fav-row {
+    margin: 0 32rpx 20rpx;
+    padding: 24rpx;
+}
+
+.fav-open {
+    width: 56rpx;
+    height: 56rpx;
+}
+
+.sheet-title {
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.sheet-sub {
+    margin-top: 8rpx;
+    color: var(--ink-3);
+    font-size: 23rpx;
+    line-height: 1.6;
+}

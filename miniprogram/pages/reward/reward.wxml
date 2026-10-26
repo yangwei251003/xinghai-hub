@@ -1,0 +1,55 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px">
+    <view class="page-head" style="padding-bottom:16rpx">
+        <view class="between">
+            <view>
+                <view class="eyebrow">REWARD STORE</view>
+                <view class="ph-title">积分奖品仓库</view>
+            </view>
+            <view class="bell bell-light" bindtap="goRecords">
+                <image class="ico" src="/assets/ui/gift-brand.png" />
+            </view>
+        </view>
+    </view>
+
+    <view class="rw-hero">
+        <image class="wm" src="/assets/ui/gift-w.png" />
+        <view class="rule" bindtap="showRule">积分规则</view>
+        <view class="label">我的可用积分</view>
+        <view class="val num">{{f.num(me.available)}}<text class="rw-hero-u">分</text></view>
+        <view class="sub">
+            <image class="ico-xs" src="/assets/ui/clock-w.png" />
+            <text>本年度已累计 <text class="b">{{f.num(me.year)}}</text> 分 · 已兑换 <text class="b">{{redemptionCount}}</text> 次</text>
+        </view>
+    </view>
+
+    <scroll-view class="cats" scroll-x enable-flex show-scrollbar="{{false}}">
+        <view class="cat {{cat === item ? 'on' : ''}}" wx:for="{{cats}}" wx:key="*this" data-cat="{{item}}" bindtap="switchCat">{{item}}</view>
+    </scroll-view>
+
+    <view class="sort-row">
+        <view class="sort-chip {{sort === item.k ? 'on' : ''}}" wx:for="{{sorts}}" wx:key="k" data-sort="{{item.k}}" bindtap="switchSort">{{item.l}}</view>
+    </view>
+
+    <view class="rw-grid">
+        <view class="rw-card {{item.soldOut ? 'sold' : ''}}" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+            <view class="rw-thumb {{item.grad}}">
+                <view class="thumb-tex"></view>
+                <image class="ico-w" src="/assets/ui/{{item.icon}}-w.png" />
+                <view class="hot-flag" wx:if="{{item.hot && !item.soldOut}}">热门</view>
+                <view class="left-flag">{{item.soldOut ? '已兑完' : '剩 ' + item.stock}}</view>
+                <view class="sold-mask" wx:if="{{item.soldOut}}">已兑完</view>
+            </view>
+            <view class="rw-body">
+                <view class="rw-name">{{item.name}}</view>
+                <view class="rw-row">
+                    <view class="rw-pts num">{{f.num(item.points)}}<text class="rw-pts-u">积分</text></view>
+                    <view class="rw-btn {{item.soldOut ? 'off' : ''}}" data-id="{{item.id}}" catchtap="redeem">{{item.soldOut ? '已兑完' : '兑换'}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="foot-note">奖品由企业管理员维护 · 库存实时同步</view>
+</view>

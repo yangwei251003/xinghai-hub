@@ -1,0 +1,95 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px" wx:if="{{p}}">
+    <nav-bar title="{{p.isMe ? '我的公开主页' : '个人主页'}}" theme="light" solid="{{navSolid}}" overlay="{{true}}" placeholder="{{false}}">
+        <view slot="right" class="nav-link-light" wx:if="{{!p.isMe}}">发消息</view>
+    </nav-bar>
+
+    <view class="pv-hero" style="padding-top:calc({{statusBar}}px + 100rpx)">
+        <view class="blob"></view>
+        <view class="pv-row">
+            <view class="avatar {{p.avatarGrad}}">{{p.avatarText}}</view>
+            <view class="flex1">
+                <view class="pv-name">{{p.name}}</view>
+                <view class="pv-meta">{{p.dept}} · {{p.title}}</view>
+            </view>
+            <text class="tenure-badge">{{p.tenure.badge}}</text>
+        </view>
+        <view class="pv-tags">
+            <text class="pv-tag" wx:for="{{p.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+    </view>
+
+    <view class="pv-card">
+        <view class="pv-stats">
+            <view class="pv-stat">
+                <view class="v num">{{f.num(p.history)}}</view>
+                <view class="l">历史总积分</view>
+            </view>
+            <view class="pv-line"></view>
+            <view class="pv-stat">
+                <view class="v num">{{p.tenure.text}}</view>
+                <view class="l">司龄</view>
+            </view>
+            <view class="pv-line"></view>
+            <view class="pv-stat">
+                <view class="v num">{{p.honors.length}}</view>
+                <view class="l">称号与证书</view>
+            </view>
+        </view>
+        <view class="privacy-note">
+            <image class="ico-xs" src="/assets/ui/shield-soft.png" />
+            <text>当前可用积分与本年度累计积分<text class="strong">仅本人可见</text>，此处仅展示历史总积分、称号与证书。{{p.isMe ? '（这是他人访问你主页时看到的样式）' : ''}}</text>
+        </view>
+    </view>
+
+    <view class="ad-sec" wx:if="{{p.bio}}">
+        <view class="t">关于 {{p.name}}</view>
+        <view class="ad-intro">{{p.bio}}</view>
+    </view>
+
+    <view class="me-sec">
+        <view class="t">称号 · {{titles.length}}</view>
+    </view>
+    <view class="honor-grid">
+        <view class="honor-card {{item.grad}}" wx:for="{{titles}}" wx:key="id">
+            <image class="wm" src="/assets/ui/trophy-w.png" />
+            <view class="k">称号 · {{item.level}}</view>
+            <view class="n">{{item.name}}</view>
+            <view class="l">{{item.issuer}}</view>
+            <view class="i">{{item.date}}</view>
+        </view>
+        <view class="honor-empty" wx:if="{{!titles.length}}">还没有公开的称号</view>
+    </view>
+
+    <view class="me-sec">
+        <view class="t">证书 · {{certs.length}}</view>
+    </view>
+    <view class="honor-grid">
+        <view class="honor-card {{item.grad}}" wx:for="{{certs}}" wx:key="id">
+            <image class="wm" src="/assets/ui/medal-w.png" />
+            <view class="k">证书 · {{item.level}}</view>
+            <view class="n">{{item.name}}</view>
+            <view class="l">{{item.issuer}}</view>
+            <view class="i">{{item.date}}</view>
+        </view>
+        <view class="honor-empty" wx:if="{{!certs.length}}">还没有公开的证书</view>
+    </view>
+
+    <view class="ad-sec">
+        <view class="t">基本信息</view>
+        <view class="card pv-info">
+            <view class="form-row"><text class="k">部门</text><text class="v">{{p.dept}}</text></view>
+            <view class="form-row"><text class="k">职位</text><text class="v">{{p.title}}</text></view>
+            <view class="form-row"><text class="k">工位</text><text class="v">{{p.location || '—'}}</text></view>
+            <view class="form-row"><text class="k">入职</text><text class="v">{{p.joinDate}}（{{p.tenure.text}}）</text></view>
+        </view>
+    </view>
+
+    <view class="pv-cta">
+        <view wx:if="{{p.isMe}}" class="btn btn-ghost btn-block" bindtap="edit">编辑我的公开信息</view>
+        <view wx:else class="btn btn-ghost btn-block" bindtap="sayHi">打个招呼</view>
+    </view>
+
+    <view class="foot-note">企业主页信息由员工本人维护</view>
+</view>

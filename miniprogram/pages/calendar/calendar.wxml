@@ -1,0 +1,128 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="日程表" theme="dark" solid="{{true}}">
+        <view slot="right" class="nav-link" bindtap="openAdd">+ 新建</view>
+    </nav-bar>
+
+    <view class="cal-head">
+        <view class="cal-title">{{title}}</view>
+        <view class="cal-nav">
+            <view class="cal-today-btn" bindtap="goToday">今天</view>
+            <view class="cal-arrow prev" bindtap="prev"><i></i></view>
+            <view class="cal-arrow next" bindtap="next"><i></i></view>
+        </view>
+    </view>
+
+    <view class="cal-week">
+        <text wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <view class="cal-grid">
+        <view
+            class="cal-cell {{item.inMonth ? '' : 'out'}} {{item.isToday ? 'today' : ''}} {{item.selected ? 'sel' : ''}}"
+            wx:for="{{cells}}"
+            wx:key="date"
+            data-date="{{item.date}}"
+            bindtap="pickDay"
+        >
+            <text class="d">{{item.day}}</text>
+            <view class="cal-dots">
+                <view class="cal-dot {{dot}}" wx:for="{{item.dots}}" wx:for-item="dot" wx:key="*this"></view>
+            </view>
+        </view>
+    </view>
+
+    <view class="cal-day-head">
+        <view class="t">{{selectedLabel}}</view>
+        <view class="c">{{list.length}} 项安排</view>
+    </view>
+
+    <view class="tl-list" wx:if="{{list.length}}">
+        <view class="tl-row" wx:for="{{list}}" wx:key="id">
+            <view class="tl-time">{{item.start}}</view>
+            <view class="tl-check {{item.done ? 'on' : ''}}" data-id="{{item.id}}" catchtap="toggleDone"></view>
+            <view class="tl-body {{item.color}}" data-id="{{item.id}}" bindtap="openEdit">
+                <view class="tl-title {{item.done ? 'done' : ''}}">{{item.title}}</view>
+                <view class="tl-meta">
+                    <text>{{item.start}} - {{item.end}}</text>
+                    <text wx:if="{{item.place}}">· {{item.place}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="empty" wx:else>
+        <image src="/assets/ui/calendar-soft.png" />
+        <text class="empty-t">这天还没有安排，点右上角新建</text>
+    </view>
+
+    <view style="height:180rpx"></view>
+
+    <view class="cal-actions">
+        <view class="btn btn-soft" bindtap="openImport">导入日程</view>
+        <view class="btn btn-primary" bindtap="openAdd">新建日程</view>
+    </view>
+
+    <!-- 新建 / 编辑 -->
+    <view class="sheet-mask" wx:if="{{sheetOpen}}" bindtap="closeSheet"></view>
+    <view class="sheet" wx:if="{{sheetOpen}}" catchtap="stop">
+        <view class="sheet-grip"></view>
+        <view class="sheet-title">{{editingId ? '编辑日程' : '新建日程'}}</view>
+        <view class="sheet-sub">时间冲突会在导入时自动顺延，手动创建不受限制。</view>
+        <view class="field" style="margin-top:24rpx">
+            <label>标题</label>
+            <input value="{{form.title}}" data-field="title" bindinput="onForm" placeholder="例如：设计方案评审" />
+        </view>
+        <view class="field-row">
+            <view class="field"><label>开始</label><input value="{{form.start}}" data-field="start" bindinput="onForm" placeholder="09:00" /></view>
+            <view class="field"><label>结束</label><input value="{{form.end}}" data-field="end" bindinput="onForm" placeholder="10:00" /></view>
+        </view>
+        <view class="field">
+            <label>地点</label>
+            <input value="{{form.place}}" data-field="place" bindinput="onForm" placeholder="例如：12F 大会议室" />
+        </view>
+        <view class="field">
+            <label>类型</label>
+            <view class="chip-row">
+                <view class="chip {{form.type === item.k ? 'on' : ''}}" wx:for="{{types}}" wx:key="k" data-k="{{item.k}}" bindtap="pickType">{{item.l}}</view>
+            </view>
+        </view>
+        <view class="sheet-actions">
+            <view class="btn btn-soft" wx:if="{{editingId}}" bindtap="removeSchedule">删除</view>
+            <view class="btn btn-soft" wx:else bindtap="closeSheet">取消</view>
+            <view class="btn btn-primary" bindtap="saveSchedule">保存</view>
+        </view>
+    </view>
+
+    <!-- 导入 -->
+    <view class="sheet-mask" wx:if="{{importOpen}}" bindtap="closeImport"></view>
+    <view class="sheet" wx:if="{{importOpen}}" catchtap="stop">
+        <view class="sheet-grip"></view>
+        <view class="sheet-title">导入日程</view>
+        <view class="sheet-sub">带时间的按原时间排；没写时间的自动顺排；冲突时往后顺延。</view>
+        <view class="field" style="margin-top:24rpx">
+            <label>粘贴日程文本</label>
+            <textarea
+                value="{{importText}}"
+                bindinput="onImportInput"
+                placeholder="每行一条，例如：&#10;09:00 产品周会&#10;10:30-11:30 方案评审&#10;整理访谈纪要"
+                style="min-height:200rpx"
+            />
+        </view>
+        <view class="row" style="gap:20rpx">
+            <view class="btn btn-soft btn-sm" style="flex:1" bindtap="fillDemo">填入示例</view>
+            <view class="btn btn-soft btn-sm" style="flex:1" bindtap="fromActivities">导入已报名活动</view>
+        </view>
+        <view class="import-preview" wx:if="{{preview.length}}">
+            <view class="t-xs" style="margin-bottom:8rpx">{{previewTitle}}</view>
+            <view class="import-row" wx:for="{{preview}}" wx:key="start">
+                <text class="tt">{{item.start}}-{{item.end}}</text>
+                <text class="ell" style="flex:1">{{item.title}}</text>
+                <text class="shift" wx:if="{{item.shifted}}">顺延 {{item.shiftedBy}} 分钟</text>
+            </view>
+        </view>
+        <view class="sheet-actions">
+            <view class="btn btn-soft" bindtap="closeImport">取消</view>
+            <view class="btn btn-primary" bindtap="applyImport">确认导入</view>
+        </view>
+    </view>
+</view>

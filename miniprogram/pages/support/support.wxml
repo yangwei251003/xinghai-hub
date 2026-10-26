@@ -1,0 +1,60 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="反馈与投诉" theme="dark" solid="{{true}}" />
+
+    <view class="card sup-head">
+        <view class="row gap12">
+            <view class="tile g2"><image src="/assets/ui/chat-w.png" /></view>
+            <view class="flex1">
+                <view class="sup-t">我们会认真读每一条</view>
+                <view class="t-xs sup-h">2 个工作日内回复，涉及投诉与举报会由 HR 单独跟进</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="sup-form">
+        <view class="field">
+            <label>反馈类型</label>
+            <view class="type-grid">
+                <view class="type-item {{type === item ? 'on' : ''}}" wx:for="{{types}}" wx:key="*this" data-type="{{item}}" bindtap="pickType">{{item}}</view>
+            </view>
+        </view>
+
+        <view class="field">
+            <label>具体说明</label>
+            <textarea class="sup-area" value="{{text}}" bindinput="onText" maxlength="500" placeholder="发生了什么、你希望怎么处理。如果是投诉或举报，请尽量写清时间、地点与涉及人员。" />
+        </view>
+
+        <view class="field">
+            <label>联系方式（可选）</label>
+            <input class="sup-input" value="{{contact}}" bindinput="onContact" placeholder="手机号 / 邮箱 / 工位，方便我们找到你" />
+        </view>
+
+        <view class="btn btn-primary btn-block sup-submit" bindtap="submit">{{submitting ? '提交中…' : '提交'}}</view>
+
+        <view class="card-flat sup-note">
+            <view class="note-t">
+                <image class="ico-xs" src="/assets/ui/shield-brand.png" />
+                <text>关于隐私</text>
+            </view>
+            <view class="t-xs note-body">投诉与举报内容仅平台管理员与 HR 可见，不会出现在交流室或任何公开页面。如需匿名，可在联系方式一栏留空。</view>
+        </view>
+
+        <view class="me-sec" style="margin-left:0;margin-right:0"><view class="t">直接联系</view></view>
+        <view class="menu-list" style="margin:0">
+            <view class="menu-item" bindtap="callHr">
+                <image class="ico" src="/assets/ui/user-soft.png" />
+                <text class="lb">联系 HRBP 孙可</text>
+                <text class="hint">分机 8002</text>
+                <view class="chev"></view>
+            </view>
+            <view class="menu-item" bindtap="callAdmin">
+                <image class="ico" src="/assets/ui/settings-soft.png" />
+                <text class="lb">联系平台管理员</text>
+                <text class="hint">工作日 9:00 - 18:00</text>
+                <view class="chev"></view>
+            </view>
+        </view>
+    </view>
+
+    <view style="height:40rpx"></view>
+</view>

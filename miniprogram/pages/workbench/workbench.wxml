@@ -1,0 +1,88 @@
+<view class="pg" style="--sb:{{statusBar}}px" wx:if="{{wb}}">
+    <view class="wb-hero">
+        <view class="blob b1"></view>
+        <view class="blob b2"></view>
+        <view class="wb-top">
+            <view>
+                <view class="wb-date">{{wb.todayText}}</view>
+                <view class="wb-hi">{{wb.greeting}}，{{user.name}}</view>
+            </view>
+            <view class="wb-avatar">{{user.avatarText}}</view>
+        </view>
+
+        <view class="wb-quote">
+            <view class="mark">“</view>
+            <view class="text">{{mot.quote.text}}</view>
+            <view class="foot">
+                <text class="from">{{mot.quote.from}}</text>
+                <view class="next" bindtap="nextQuote">换一句</view>
+            </view>
+        </view>
+    </view>
+
+    <view class="wb-overview">
+        <view class="wb-ov" data-url="/pages/calendar/calendar" bindtap="go">
+            <view class="v">{{wb.counts.scheduleLeft}}<text class="u">项</text></view>
+            <view class="l">今日待办日程</view>
+        </view>
+        <view class="wb-ov" data-url="/pages/tasks/tasks" bindtap="go">
+            <view class="v">{{wb.counts.doing}}<text class="u">个</text></view>
+            <view class="l">进行中任务</view>
+        </view>
+        <view class="wb-ov" data-url="/pages/todos/todos" bindtap="go">
+            <view class="v">{{wb.counts.todo}}<text class="u">项</text></view>
+            <view class="l">待办事项</view>
+        </view>
+        <view class="wb-ov" data-url="/pages/focus/focus" bindtap="go">
+            <view class="v">{{wb.counts.focusMinutes}}<text class="u">分</text></view>
+            <view class="l">今日专注</view>
+        </view>
+    </view>
+
+    <view class="wb-next" wx:if="{{wb.next}}" data-url="/pages/calendar/calendar" bindtap="go">
+        <view class="flex1">
+            <view class="k">接下来</view>
+            <view class="t">{{wb.next.title}}</view>
+        </view>
+        <view class="time">{{wb.next.start}}</view>
+        <view class="task-next"><i></i></view>
+    </view>
+
+    <view class="me-sec">
+        <view class="t">我的工具</view>
+        <view class="more" data-url="/pages/calendar/calendar" bindtap="go">全部日程 →</view>
+    </view>
+    <view class="wb-tools">
+        <view class="wb-tool" wx:for="{{tools}}" wx:key="name" data-url="{{item.url}}" bindtap="go">
+            <view class="tile {{item.grad}}"><image src="/assets/ui/{{item.icon}}-w.png" /></view>
+            <view class="n">{{item.name}}</view>
+            <view class="h">{{item.hint}}</view>
+            <view class="badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+        </view>
+    </view>
+
+    <view class="me-sec">
+        <view class="t">本周节奏</view>
+        <view class="more">日程 + 完成任务</view>
+    </view>
+    <view class="wb-week">
+        <view class="wb-day {{item.today ? 'today' : ''}}" wx:for="{{week}}" wx:key="label">
+            <view class="wb-bar"><view class="bfill" style="height:{{item.h}}rpx"></view></view>
+            <view class="k">{{item.label}}</view>
+        </view>
+    </view>
+
+    <view class="me-sec">
+        <view class="t">星海 · 关怀</view>
+        <view class="more">不定期更新</view>
+    </view>
+    <scroll-view class="care-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
+        <view class="care-card {{item.grad}}" wx:for="{{mot.care}}" wx:key="id">
+            <image class="wm" src="/assets/ui/{{item.icon}}-w.png" />
+            <view class="ct">{{item.title}}</view>
+            <view class="cd">{{item.desc}}</view>
+        </view>
+    </scroll-view>
+
+    <view class="foot-note">工作台数据保存在本机 · 可在设置中重置</view>
+</view>

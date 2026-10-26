@@ -1,0 +1,92 @@
+.nav-link {
+    color: var(--brand);
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.podium-crown {
+    font-size: 32rpx;
+    line-height: 1;
+    margin-bottom: 4rpx;
+}
+
+.avatar.big {
+    width: 124rpx;
+    height: 124rpx;
+    font-size: 46rpx;
+    border: 5rpx solid #fff;
+    box-shadow: 0 16rpx 40rpx rgba(83, 51, 190, 0.16);
+}
+
+.podium-item .avatar {
+    border: 5rpx solid #fff;
+    box-shadow: 0 16rpx 40rpx rgba(83, 51, 190, 0.16);
+}
+
+.podium-name {
+    font-size: 24rpx;
+    font-weight: 650;
+    margin-top: 14rpx;
+}
+
+.podium-pts {
+    font-size: 22rpx;
+    font-weight: 600;
+    color: var(--brand);
+    margin-top: 2rpx;
+}
+
+.podium-base {
+    display: flex;
+    width: 100%;
+    margin-top: 16rpx;
+    align-items: flex-end;
+    border-radius: 20rpx 20rpx 0 0;
+    background: linear-gradient(180deg, rgba(109, 74, 255, 0.1), rgba(109, 74, 255, 0.02));
+    color: var(--ink-3);
+    font-size: 20rpx;
+    font-weight: 700;
+    justify-content: center;
+    padding-bottom: 12rpx;
+}
+
+.podium-item.p1 .podium-base {
+    height: 112rpx;
+    background: linear-gradient(180deg, rgba(255, 159, 67, 0.18), rgba(255, 159, 67, 0.03));
+    color: #d9761a;
+}
+
+.podium-item.p2 .podium-base {
+    height: 80rpx;
+}
+
+.podium-item.p3 .podium-base {
+    height: 60rpx;
+}
+
+.board-list {
+    margin: 16rpx 32rpx 0;
+    padding: 8rpx 32rpx 20rpx;
+}
+
+.board-note {
+    margin: 24rpx 32rpx;
+    padding: 24rpx 28rpx;
+}
+
+.note-t {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10rpx;
+    font-size: 24rpx;
+    font-weight: 600;
+    gap: 10rpx;
+}
+
+.note-body {
+    line-height: 1.8;
+}
+
+.my-rank .board-name {
+    font-size: 25rpx;
+}

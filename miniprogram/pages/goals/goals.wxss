@@ -1,0 +1,42 @@
+.nav-link {
+    color: var(--brand);
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.sum-cell .u {
+    font-size: 20rpx;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+.goal-dot {
+    margin-top: 12rpx;
+}
+
+.goal-bar-row .pct {
+    color: var(--brand);
+    font-size: 24rpx;
+    font-weight: 700;
+}
+
+.goal-ms-row .box {
+    width: 34rpx;
+    height: 34rpx;
+}
+
+.goal-ms-row .tx {
+    font-size: 25rpx;
+}
+
+.sheet-title {
+    font-size: 32rpx;
+    font-weight: 700;
+}
+
+.sheet-sub {
+    margin-top: 8rpx;
+    color: var(--ink-3);
+    font-size: 23rpx;
+    line-height: 1.6;
+}

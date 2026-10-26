@@ -1,0 +1,77 @@
+{
+  "pages": [
+    "pages/hall/hall",
+    "pages/notice/notice",
+    "pages/reward/reward",
+    "pages/me/me",
+    "pages/workbench/workbench",
+    "pages/activity-detail/activity-detail",
+    "pages/article-detail/article-detail",
+    "pages/reward-detail/reward-detail",
+    "pages/records/records",
+    "pages/leaderboard/leaderboard",
+    "pages/messages/messages",
+    "pages/user-view/user-view",
+    "pages/profile-edit/profile-edit",
+    "pages/honors/honors",
+    "pages/support/support",
+    "pages/settings/settings",
+    "pages/admin/admin",
+    "pages/calendar/calendar",
+    "pages/goals/goals",
+    "pages/tasks/tasks",
+    "pages/todos/todos",
+    "pages/favorites/favorites",
+    "pages/focus/focus"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTitleText": "星海科技",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F6F4FF",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9A93B8",
+    "selectedColor": "#6D4AFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/hall/hall",
+        "text": "活动",
+        "iconPath": "assets/tab/home-off.png",
+        "selectedIconPath": "assets/tab/home-on.png"
+      },
+      {
+        "pagePath": "pages/notice/notice",
+        "text": "通知",
+        "iconPath": "assets/tab/chat-off.png",
+        "selectedIconPath": "assets/tab/chat-on.png"
+      },
+      {
+        "pagePath": "pages/reward/reward",
+        "text": "奖品",
+        "iconPath": "assets/tab/gift-off.png",
+        "selectedIconPath": "assets/tab/gift-on.png"
+      },
+      {
+        "pagePath": "pages/workbench/workbench",
+        "text": "工作台",
+        "iconPath": "assets/tab/grid-off.png",
+        "selectedIconPath": "assets/tab/grid-on.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "assets/tab/user-off.png",
+        "selectedIconPath": "assets/tab/user-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

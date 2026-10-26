@@ -1,0 +1,19 @@
+.nav-link {
+    color: var(--brand);
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.task-sum .ts .v {
+    font-size: 36rpx;
+}
+
+.task-card {
+    margin: 0 32rpx 20rpx;
+    padding-left: 36rpx;
+}
+
+.sheet-title {
+    font-size: 32rpx;
+    font-weight: 700;
+}

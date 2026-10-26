@@ -1,0 +1,100 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px">
+    <view class="page-head">
+        <view class="between">
+            <view>
+                <view class="eyebrow">{{me.dept}}</view>
+                <view class="ph-title">通知交流室</view>
+            </view>
+            <view class="bell bell-light" bindtap="goMessages">
+                <image class="ico" src="/assets/ui/bell-brand.png" />
+                <view class="dot" wx:if="{{unread > 0}}"></view>
+            </view>
+        </view>
+        <view class="seg mt12">
+            <view class="seg-item {{tab === 'announce' ? 'on' : ''}}" data-tab="announce" bindtap="switchTab">公告 · 推文</view>
+            <view class="seg-item {{tab === 'chat' ? 'on' : ''}}" data-tab="chat" bindtap="switchTab">交流 · 群聊</view>
+        </view>
+    </view>
+
+    <!-- ============ 公告 ============ -->
+    <block wx:if="{{tab === 'announce'}}">
+        <view class="announce-list">
+            <view class="art-card press" wx:for="{{announce}}" wx:key="id" data-id="{{item.id}}" bindtap="openNotice">
+                <view class="art-cover {{item.grad}}">
+                    <view class="art-tex"></view>
+                    <image class="art-wm" src="/assets/ui/{{item.type === 'file' ? 'doc' : 'sparkle'}}-w.png" />
+                    <view class="art-kind">{{item.type === 'file' ? '文件通知' : '集团公告'}}</view>
+                    <view class="pin" wx:if="{{item.pinned}}">
+                        <image class="ico-xs" src="/assets/ui/pin-brand.png" />
+                        <text>置顶</text>
+                    </view>
+                    <view class="art-big-title ell-2">{{item.title}}</view>
+                </view>
+                <view class="art-body">
+                    <view class="art-sum ell-2">{{item.summary}}</view>
+                    <view class="file-card" wx:if="{{item.type === 'file' && item.attachment}}">
+                        <view class="file-ext">{{item.attachment.ext}}</view>
+                        <view class="file-name">{{item.attachment.name}}</view>
+                        <view class="file-size">{{item.attachment.size}}</view>
+                        <image class="ico-xs" src="/assets/ui/download-brand.png" />
+                    </view>
+                    <view class="art-meta">
+                        <view class="av {{item.author.avatarGrad}}">{{item.author.avatarText}}</view>
+                        <text>{{item.author.name}}</text>
+                        <view class="spacer"></view>
+                        <view class="m">
+                            <image class="ico-xs" src="/assets/ui/comment-soft.png" />
+                            <text>{{item.commentCount}}</text>
+                        </view>
+                        <view class="m">
+                            <image class="ico-xs" src="/assets/ui/heart-soft.png" />
+                            <text>{{item.likes}}</text>
+                        </view>
+                        <text>{{f.rel(item.time)}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+
+    <!-- ============ 群聊 ============ -->
+    <block wx:else>
+        <view class="chat-wrap">
+            <view class="chat-tip">今天 · 星海全员交流室</view>
+            <view class="chat-row {{item.author.id === me.id ? 'me' : ''}}" wx:for="{{chats}}" wx:key="id">
+                <view class="avatar sm {{item.author.avatarGrad}}">{{item.author.avatarText}}</view>
+                <view class="chat-main">
+                    <view class="chat-name" wx:if="{{item.author.id !== me.id}}">{{item.author.name}} · {{item.author.title}}</view>
+                    <view class="chat-bubble">{{item.text}}</view>
+                    <view class="chat-time">{{f.rel(item.time)}}</view>
+                    <view class="chat-actions">
+                        <view class="chat-like {{item.liked ? 'on' : ''}}" data-id="{{item.id}}" bindtap="likeChat">
+                            <image class="ico-xs" src="/assets/ui/heart-{{item.liked ? 'brand' : 'soft'}}.png" />
+                            <text>{{item.likes || ''}}</text>
+                        </view>
+                        <view class="chat-like" data-id="{{item.id}}" bindtap="openNotice">
+                            <image class="ico-xs" src="/assets/ui/comment-soft.png" />
+                            <text>{{item.commentCount || ''}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="chat-bottom-space"></view>
+
+        <view class="emoji-row {{emojiOpen ? 'open' : ''}}">
+            <view class="emoji-item" wx:for="{{emojis}}" wx:key="*this" data-emoji="{{item}}" bindtap="pickEmoji">{{item}}</view>
+        </view>
+
+        <view class="chat-input-bar">
+            <view class="emoji-btn" bindtap="toggleEmoji">🙂</view>
+            <input class="chat-input" value="{{inputValue}}" bindinput="onInput" bindconfirm="send" confirm-type="send" placeholder="说点什么…" maxlength="120" />
+            <view class="send-btn" bindtap="send">
+                <image class="ico-sm" src="/assets/ui/arrow-w.png" />
+            </view>
+        </view>
+    </block>
+</view>

@@ -1,0 +1,89 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px" wx:if="{{a}}">
+    <nav-bar title="" theme="light" solid="{{navSolid}}" overlay="{{true}}" placeholder="{{false}}" />
+
+    <view class="ad-hero {{a.grad}}" style="padding-top:calc({{statusBar}}px + 88rpx)">
+        <image class="wm" src="/assets/ui/{{a.icon}}-w.png" />
+        <view class="ad-hero-text">
+            <view class="cat">{{a.cat}}</view>
+            <view class="ad-title">{{a.title}}</view>
+            <view class="ad-sub">{{a.subtitle}}</view>
+        </view>
+    </view>
+
+    <view class="ad-body">
+        <view class="ad-info" style="margin-top:-36rpx">
+            <view class="ad-info-row">
+                <image class="ico" src="/assets/ui/calendar-brand.png" />
+                <text class="k">时间</text>
+                <text class="v">{{a.start}} — {{a.end}}</text>
+            </view>
+            <view class="ad-info-row">
+                <image class="ico" src="/assets/ui/pin-brand.png" />
+                <text class="k">地点</text>
+                <text class="v">{{a.place}}</text>
+                <text class="extra">地图</text>
+            </view>
+            <view class="ad-info-row">
+                <image class="ico" src="/assets/ui/sparkle-brand.png" />
+                <text class="k">积分</text>
+                <text class="v">报名成功即得 +{{a.points}} 积分</text>
+            </view>
+            <view class="ad-info-row">
+                <image class="ico" src="/assets/ui/users-brand.png" />
+                <text class="k">名额</text>
+                <text class="v">{{a.joined}} / {{a.capacity}} 人</text>
+                <text class="extra">{{remain}} 个名额</text>
+            </view>
+        </view>
+
+        <view class="ad-sec">
+            <view class="t">活动介绍</view>
+            <view class="ad-intro">{{a.intro}}</view>
+        </view>
+
+        <view class="ad-sec">
+            <view class="t">活动日程</view>
+            <view class="timeline">
+                <view class="tl-item" wx:for="{{a.agenda}}" wx:key="time">
+                    <view class="tl-dot"></view>
+                    <view class="flex1">
+                        <view class="tl-time">{{item.time}}</view>
+                        <view class="tl-text">{{item.text}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="ad-sec">
+            <view class="t">主办方</view>
+            <view class="host-row">
+                <view class="tile g1"><image src="/assets/ui/briefcase-w.png" /></view>
+                <view class="flex1">
+                    <view class="host-name">{{a.host}}</view>
+                    <view class="host-sub">如有疑问可在交流室 @ 主办方</view>
+                </view>
+                <view class="tag">已认证</view>
+            </view>
+        </view>
+
+        <view class="ad-sec">
+            <view class="t">参与须知</view>
+            <view class="ad-intro notice-list">
+                <view class="notice-li"><image class="ico-xs" src="/assets/ui/check-brand.png" /><text>报名后如需取消，请在活动开始前 24 小时操作</text></view>
+                <view class="notice-li"><image class="ico-xs" src="/assets/ui/check-brand.png" /><text>活动积分在报名成功后立即到账，取消报名将同步扣回</text></view>
+                <view class="notice-li"><image class="ico-xs" src="/assets/ui/check-brand.png" /><text>连续 3 次报名未到场，将影响后续活动报名优先级</text></view>
+            </view>
+        </view>
+
+        <view class="ad-cta">
+            <view class="pts">
+                <view class="v num">+{{a.points}}</view>
+                <view class="l">报名可得积分</view>
+            </view>
+            <view wx:if="{{a.joinedByMe}}" class="btn btn-soft flex1">已报名 · 已加入日程</view>
+            <view wx:else class="btn btn-primary flex1" bindtap="join">立即报名</view>
+        </view>
+    </view>
+</view>

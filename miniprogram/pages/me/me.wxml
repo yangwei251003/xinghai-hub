@@ -1,0 +1,148 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px">
+    <!-- ============ 头部 ============ -->
+    <view class="me-hero">
+        <view class="blob b1"></view>
+        <view class="blob b2"></view>
+        <view class="me-top">
+            <view class="avatar {{me.avatarGrad}}">{{me.avatarText}}</view>
+            <view class="flex1">
+                <view class="me-name">{{me.name}}</view>
+                <view class="me-sub">
+                    <text>{{me.dept}} · {{me.title}}</text>
+                    <text class="tenure-badge">{{tenure.badge}}</text>
+                </view>
+            </view>
+            <view class="me-icon-btn" data-url="/pages/settings/settings" bindtap="go">
+                <image class="ico" src="/assets/ui/settings-w.png" />
+            </view>
+            <view class="me-icon-btn" style="margin-left:12rpx" data-url="/pages/messages/messages" bindtap="go">
+                <image class="ico" src="/assets/ui/bell-w.png" />
+            </view>
+        </view>
+
+        <view class="me-stats">
+            <view class="me-stat">
+                <view class="v num">{{f.num(me.available)}}</view>
+                <view class="l">可用积分</view>
+            </view>
+            <view class="me-stat">
+                <view class="v num">{{f.num(me.year)}}</view>
+                <view class="l">本年度累计</view>
+            </view>
+            <view class="me-stat">
+                <view class="v num">{{f.num(me.history)}}</view>
+                <view class="l">历史总积分</view>
+            </view>
+            <view class="me-stat">
+                <view class="v num">{{records.redemptions.length}}</view>
+                <view class="l">兑换次数</view>
+            </view>
+        </view>
+    </view>
+
+    <!-- ============ 成长里程 ============ -->
+    <view class="growth-card">
+        <view class="growth-top">
+            <view>
+                <view class="growth-label">2026 年度成长里程</view>
+                <view class="growth-val num">{{growth.kmText}}<text class="growth-u">km</text></view>
+            </view>
+            <view class="lvl-chip">
+                <view class="lvl-dot"></view>
+                <text>{{growth.level.name}}</text>
+            </view>
+        </view>
+        <view class="growth-bar">
+            <view class="bar"><view class="bar-in" style="width:{{growth.progress}}%"></view></view>
+        </view>
+        <view class="growth-foot">
+            <text wx:if="{{growth.next}}">距离「{{growth.next.name}}」还差 {{growth.remain}} 公里</text>
+            <text wx:else>已达最高等级</text>
+            <text>年度积分每年 12.31 刷新 · 还有 {{daysLeft}} 天</text>
+        </view>
+    </view>
+
+    <!-- ============ 快捷入口 ============ -->
+    <view class="quick-grid">
+        <view class="quick" wx:for="{{quicks}}" wx:key="label" data-url="{{item.url}}" bindtap="go">
+            <view class="tile sm {{item.grad}}">
+                <image src="/assets/ui/{{item.icon}}-w.png" />
+            </view>
+            <text class="lb">{{item.label}}</text>
+            <view class="n-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+        </view>
+    </view>
+
+    <!-- ============ 排行榜预览 ============ -->
+    <view class="me-sec">
+        <view class="t">公司积分排行榜</view>
+        <view class="more" data-url="/pages/leaderboard/leaderboard" bindtap="go">本季度前 30% →</view>
+    </view>
+    <view class="board-preview">
+        <view class="board-row" wx:for="{{leaderboard.list}}" wx:key="id">
+            <view class="rank-num {{item.rank <= 3 ? 'r' + item.rank : ''}}">{{item.rank}}</view>
+            <view class="avatar xs {{item.avatarGrad}}">{{item.avatarText}}</view>
+            <view class="flex1">
+                <view class="board-name">{{item.name}}{{item.isMe ? ' · 我' : ''}}</view>
+                <view class="board-dept">{{item.dept}}</view>
+            </view>
+            <view class="board-pts">{{f.num(item.points)}}</view>
+        </view>
+        <view class="board-row board-me">
+            <view class="rank-num">{{leaderboard.mine.rank}}</view>
+            <view class="avatar xs {{me.avatarGrad}}">{{me.avatarText}}</view>
+            <view class="flex1">
+                <view class="board-name">我的排名</view>
+                <view class="board-dept">{{leaderboard.inTop ? '已进入前 30%' : '继续加油，进入前 30% 可上榜'}}</view>
+            </view>
+            <view class="board-pts">{{f.num(leaderboard.mine.points)}}</view>
+        </view>
+    </view>
+
+    <!-- ============ 称号证书 ============ -->
+    <view class="me-sec">
+        <view class="t">我的称号与证书</view>
+        <view class="more" bindtap="goHonors">{{titles.length}} 个称号 · {{certs.length}} 张证书 →</view>
+    </view>
+    <scroll-view class="honor-strip" scroll-x enable-flex show-scrollbar="{{false}}">
+        <view class="honor-mini {{item.grad}}" wx:for="{{profile.honors}}" wx:key="id" bindtap="goHonors">
+            <image class="wm" src="/assets/ui/{{item.kind === 'cert' ? 'medal' : 'trophy'}}-w.png" />
+            <view class="kind">{{item.kind === 'cert' ? '证书' : '称号'}} · {{item.level}}</view>
+            <view class="nm">{{item.name}}</view>
+            <view class="iss">{{item.issuer}}</view>
+        </view>
+        <view class="honor-empty" wx:if="{{!profile.honors.length}}">还没有称号，参加活动就能获得</view>
+    </scroll-view>
+
+    <!-- ============ 更多 ============ -->
+    <view class="me-sec"><view class="t">更多</view></view>
+    <view class="menu-list">
+        <view class="menu-item" data-url="/pages/profile-edit/profile-edit" bindtap="go">
+            <image class="ico" src="/assets/ui/user-soft.png" />
+            <text class="lb">完善个人信息</text>
+            <text class="hint">{{me.bio ? '已完善' : '待完善'}}</text>
+            <view class="chev"></view>
+        </view>
+        <view class="menu-item" bindtap="goUser">
+            <image class="ico" src="/assets/ui/users-soft.png" />
+            <text class="lb">他人眼中的我</text>
+            <text class="hint">公开主页</text>
+            <view class="chev"></view>
+        </view>
+        <view class="menu-item" data-url="/pages/support/support" bindtap="go">
+            <image class="ico" src="/assets/ui/shield-soft.png" />
+            <text class="lb">意见反馈与投诉</text>
+            <text class="hint">2 个工作日内回复</text>
+            <view class="chev"></view>
+        </view>
+        <view class="menu-item" data-url="/pages/settings/settings" bindtap="go">
+            <image class="ico" src="/assets/ui/settings-soft.png" />
+            <text class="lb">设置</text>
+            <view class="chev"></view>
+        </view>
+    </view>
+
+    <view class="foot-note">{{me.name}} · 员工成长中心<br />模板版本 v1.0 · 全部数据保存在本机</view>
+</view>

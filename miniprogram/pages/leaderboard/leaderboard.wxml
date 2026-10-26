@@ -1,0 +1,59 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px" wx:if="{{d}}">
+    <nav-bar title="积分排行榜" theme="dark" solid="{{true}}">
+        <view slot="right" class="nav-link" bindtap="goRecords">积分明细</view>
+    </nav-bar>
+
+    <view class="seg" style="margin:0 32rpx 8rpx">
+        <view class="seg-item {{scope === 'quarter' ? 'on' : ''}}" data-scope="quarter" bindtap="switchScope">本季度</view>
+        <view class="seg-item {{scope === 'month' ? 'on' : ''}}" data-scope="month" bindtap="switchScope">本月</view>
+    </view>
+
+    <view class="my-rank">
+        <view class="rank-num {{d.mine.rank <= 3 ? 'r' + d.mine.rank : ''}}">{{d.mine.rank}}</view>
+        <view class="avatar sm {{d.mine.avatarGrad}}">{{d.mine.avatarText}}</view>
+        <view class="flex1">
+            <view class="board-name">我的{{d.scopeLabel}}排名</view>
+            <view class="board-dept">{{d.inTop ? '已进入前 30%，继续冲榜' : '距离前 30% 还差一点'}}</view>
+        </view>
+        <view style="text-align:right">
+            <view class="board-pts">{{f.num(d.mine.points)}}</view>
+            <view class="t-xs">共 {{d.total}} 人参与</view>
+        </view>
+    </view>
+
+    <view class="podium">
+        <view class="podium-item p{{item.rank}}" wx:for="{{podium}}" wx:key="id" data-id="{{item.id}}" bindtap="goUser">
+            <view class="podium-crown" wx:if="{{item.rank === 1}}">👑</view>
+            <view class="avatar {{item.rank === 1 ? 'big' : ''}} {{item.avatarGrad}}">{{item.avatarText}}</view>
+            <view class="podium-name">{{item.name}}</view>
+            <view class="podium-pts">{{f.num(item.points)}}</view>
+            <view class="podium-base">NO.{{item.rank}}</view>
+        </view>
+    </view>
+
+    <view class="card board-list">
+        <view class="board-row" wx:for="{{rest}}" wx:key="id" data-id="{{item.id}}" bindtap="goUser">
+            <view class="rank-num">{{item.rank}}</view>
+            <view class="avatar xs {{item.avatarGrad}}">{{item.avatarText}}</view>
+            <view class="flex1">
+                <view class="board-name">{{item.name}}</view>
+                <view class="board-dept">{{item.dept}} · {{item.title}}</view>
+            </view>
+            <view class="board-pts">{{f.num(item.points)}}</view>
+        </view>
+    </view>
+
+    <view class="card-flat board-note">
+        <view class="note-t">
+            <image class="ico-xs" src="/assets/ui/shield-brand.png" />
+            <text>关于榜单</text>
+        </view>
+        <view class="t-xs note-body">
+            仅展示公司{{d.scopeLabel}}积分排名前 {{d.percent}}%（共 {{d.cutoff}} 人）。{{d.scopeHint}}；榜单只展示排名积分，不展示任何人的可用积分余额。
+        </view>
+    </view>
+
+    <view class="foot-note">{{d.scopeLabel}}统计口径：{{scope === 'month' ? '自然月' : '自然季度'}}内新增积分</view>
+</view>

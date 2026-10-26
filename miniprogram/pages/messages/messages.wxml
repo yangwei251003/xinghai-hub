@@ -1,0 +1,41 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="我的消息" theme="dark" solid="{{true}}">
+        <view slot="right" class="nav-link" wx:if="{{unread > 0}}" bindtap="readAll">全部已读</view>
+        <view slot="right" class="nav-link muted" wx:else>无未读</view>
+    </nav-bar>
+
+    <view class="card msg-card">
+        <view class="msg-item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" data-page="{{item.link.page}}" data-link="{{item.link.id}}" bindtap="open">
+            <view class="tile sm {{item.grad}}">
+                <image src="/assets/ui/{{item.icon}}-w.png" />
+            </view>
+            <view class="msg-main">
+                <view class="msg-title">
+                    <view class="msg-dot" wx:if="{{!item.read}}"></view>
+                    <text>{{item.title}}</text>
+                </view>
+                <view class="msg-body ell-2">{{item.body}}</view>
+            </view>
+            <view class="msg-time">{{f.rel(item.time)}}</view>
+        </view>
+        <view class="empty" wx:if="{{!list.length}}">
+            <image src="/assets/ui/empty-soft.png" />
+            <text class="empty-t">暂时没有新消息</text>
+        </view>
+    </view>
+
+    <view class="card-flat msg-note">
+        <view class="note-t">
+            <image class="ico-xs" src="/assets/ui/bell-brand.png" />
+            <text>消息类型说明</text>
+        </view>
+        <view class="t-xs note-body">
+            · 管理员消息：公告、积分发放、活动通知
+            · 交流区回复：有人评论或回复了你的动态
+            · 前台提醒：兑换码生成与核销结果
+            · 系统消息：积分规则、年度结算等
+        </view>
+    </view>
+</view>

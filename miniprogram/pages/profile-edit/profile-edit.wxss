@@ -1,0 +1,63 @@
+.av-card {
+    margin: 8rpx 32rpx 24rpx;
+}
+
+.avatar.big {
+    width: 112rpx;
+    height: 112rpx;
+    font-size: 42rpx;
+}
+
+.av-t {
+    font-size: 28rpx;
+    font-weight: 650;
+}
+
+.av-h {
+    margin-top: 6rpx;
+}
+
+.av-grads {
+    margin-top: 24rpx;
+    gap: 16rpx;
+}
+
+.grad-dot {
+    width: 64rpx;
+    height: 44rpx;
+    border: 4rpx solid transparent;
+    border-radius: 14rpx;
+}
+
+.grad-dot.on {
+    border-color: #1a1630;
+    box-shadow: 0 8rpx 20rpx rgba(83, 51, 190, 0.2);
+}
+
+.form-card {
+    margin: 0 32rpx;
+    padding: 4rpx 32rpx;
+}
+
+.form-row .v {
+    flex: 1;
+    font-size: 27rpx;
+}
+
+.form-row-top {
+    align-items: flex-start;
+}
+
+.area {
+    min-height: 120rpx;
+    padding-top: 4rpx;
+    line-height: 1.6;
+}
+
+.save-wrap {
+    padding: 36rpx 32rpx 40rpx;
+}
+
+.save-wrap .btn {
+    height: 92rpx;
+}

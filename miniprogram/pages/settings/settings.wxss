@@ -1,0 +1,54 @@
+.set-users {
+    margin: 0 32rpx;
+    padding: 8rpx 32rpx;
+}
+
+.demo-user {
+    display: flex;
+    padding: 22rpx 0;
+    align-items: center;
+    gap: 20rpx;
+}
+
+.demo-user + .demo-user {
+    border-top: 2rpx solid var(--line);
+}
+
+.du-name {
+    font-size: 27rpx;
+    font-weight: 600;
+}
+
+.du-dept {
+    margin-top: 4rpx;
+    color: var(--ink-3);
+    font-size: 21rpx;
+}
+
+.pick {
+    display: flex;
+    width: 40rpx;
+    height: 40rpx;
+    align-items: center;
+    border: 3rpx solid rgba(109, 74, 255, 0.2);
+    border-radius: 50%;
+    justify-content: center;
+}
+
+.demo-user.on .pick {
+    border-color: var(--brand);
+    background: var(--brand);
+}
+
+.demo-user.on .pick::after {
+    width: 14rpx;
+    height: 8rpx;
+    border-bottom: 4rpx solid #fff;
+    border-left: 4rpx solid #fff;
+    content: "";
+    transform: rotate(-45deg) translateY(-2rpx);
+}
+
+.dim {
+    opacity: 0.55;
+}

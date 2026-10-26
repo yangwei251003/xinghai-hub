@@ -1,0 +1,72 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="目标制定" theme="dark" solid="{{true}}">
+        <view slot="right" class="nav-link" bindtap="openAdd">+ 新建</view>
+    </nav-bar>
+
+    <view class="sum-card">
+        <view class="sum-cell"><view class="v">{{doing}}<text class="u">个</text></view><view class="l">进行中</view></view>
+        <view class="sum-cell"><view class="v">{{done}}<text class="u">个</text></view><view class="l">已完成</view></view>
+        <view class="sum-cell"><view class="v">{{avg}}<text class="u">%</text></view><view class="l">平均进度</view></view>
+    </view>
+
+    <view class="goal-card" wx:for="{{goals}}" wx:key="id">
+        <view class="goal-top">
+            <view class="goal-dot {{item.grad}}"></view>
+            <view class="goal-title">{{item.title}}</view>
+            <view class="tag {{item.daysLeft < 7 && item.status !== 'done' ? 'tag-warm' : ''}}">
+                {{item.status === 'done' ? '已达成' : '剩 ' + item.daysLeft + ' 天'}}
+            </view>
+        </view>
+        <view class="goal-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+        <view class="goal-bar">
+            <view class="bar"><view class="bar-in" style="width:{{item.progress}}%"></view></view>
+            <view class="goal-bar-row">
+                <text>{{item.doneCount}} / {{item.milestones.length}} 个里程碑</text>
+                <text class="pct">{{item.progress}}%</text>
+            </view>
+        </view>
+        <view class="goal-ms">
+            <view
+                class="goal-ms-row {{ms.done ? 'on' : ''}}"
+                wx:for="{{item.milestones}}"
+                wx:for-item="ms"
+                wx:key="id"
+                data-goal="{{item.id}}"
+                data-ms="{{ms.id}}"
+                bindtap="toggle"
+            >
+                <view class="box"></view>
+                <view class="tx">{{ms.text}}</view>
+            </view>
+        </view>
+    </view>
+
+    <view style="height:60rpx"></view>
+
+    <view class="sheet-mask" wx:if="{{sheetOpen}}" bindtap="closeSheet"></view>
+    <view class="sheet" wx:if="{{sheetOpen}}" catchtap="stop">
+        <view class="sheet-grip"></view>
+        <view class="sheet-title">新建目标</view>
+        <view class="sheet-sub">拆成几个里程碑，更容易坚持。</view>
+        <view class="field" style="margin-top:24rpx">
+            <label>目标</label>
+            <input value="{{form.title}}" data-field="title" bindinput="onForm" placeholder="例如：通过交互设计高级认证" />
+        </view>
+        <view class="field">
+            <label>说明</label>
+            <input value="{{form.desc}}" data-field="desc" bindinput="onForm" placeholder="为什么想完成它" />
+        </view>
+        <view class="field">
+            <label>截止日期</label>
+            <input value="{{form.deadline}}" data-field="deadline" bindinput="onForm" placeholder="2026-12-31" />
+        </view>
+        <view class="field">
+            <label>里程碑（每行一个）</label>
+            <textarea value="{{form.milestones}}" data-field="milestones" bindinput="onForm" placeholder="完成课程&#10;提交作品集&#10;通过答辩" />
+        </view>
+        <view class="sheet-actions">
+            <view class="btn btn-soft" bindtap="closeSheet">取消</view>
+            <view class="btn btn-primary" bindtap="save">创建</view>
+        </view>
+    </view>
+</view>

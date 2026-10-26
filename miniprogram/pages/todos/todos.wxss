@@ -1,0 +1,50 @@
+.nav-count {
+    color: var(--ink-3);
+    font-size: 22rpx;
+}
+
+.todo-input {
+    height: 80rpx;
+    padding: 0 28rpx;
+    border: 2rpx solid rgba(109, 74, 255, 0.12);
+    border-radius: 999rpx;
+    background: #fff;
+    flex: 1;
+    font-size: 26rpx;
+}
+
+.todo-add {
+    gap: 16rpx;
+}
+
+.todo-add .add {
+    width: 80rpx;
+    height: 80rpx;
+    font-size: 40rpx;
+}
+
+.todo-row {
+    padding: 24rpx 0;
+    gap: 20rpx;
+}
+
+.todo-check {
+    width: 40rpx;
+    height: 40rpx;
+}
+
+.todo-text {
+    font-size: 27rpx;
+}
+
+.todo-del image {
+    width: 22rpx;
+    height: 22rpx;
+}
+
+.todo-empty {
+    padding: 52rpx 0;
+    color: var(--ink-3);
+    font-size: 24rpx;
+    text-align: center;
+}

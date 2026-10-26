@@ -1,0 +1,41 @@
+/* 工作台首页 · 小程序适配 */
+.wb-ov .v .u {
+    margin-left: 2rpx;
+    color: var(--ink-3);
+    font-size: 20rpx;
+    font-weight: 500;
+}
+
+.wb-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.wb-tool {
+    width: 32%;
+    margin-bottom: 16rpx;
+}
+
+.care-scroll {
+    display: flex;
+}
+
+.care-card {
+    width: 492rpx;
+}
+
+.wb-bar .bfill {
+    display: block;
+    width: 100%;
+    border-radius: 12rpx;
+    background-image: linear-gradient(180deg, #a78bfa, #6d4aff);
+}
+
+.wb-day.today .wb-bar .bfill {
+    background-image: linear-gradient(180deg, #ffb74d, #ff8a3d);
+}
+
+.wb-week .wb-bar {
+    height: 108rpx;
+}

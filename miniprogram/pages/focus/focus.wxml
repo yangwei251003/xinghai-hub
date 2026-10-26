@@ -1,0 +1,42 @@
+<view class="pg" style="--sb:{{statusBar}}px">
+    <nav-bar title="番茄钟" theme="dark" solid="{{true}}">
+        <view slot="right" class="nav-streak">{{info.streak}} 天连续</view>
+    </nav-bar>
+
+    <view class="focus-wrap">
+        <view class="mp-ring" style="background:conic-gradient(from -90deg, #6d4aff 0%, #f472b6 {{pct}}%, rgba(109,74,255,0.09) {{pct}}%, rgba(109,74,255,0.09) 100%)">
+            <view class="mp-ring-in">
+                <view class="focus-time">{{time}}</view>
+                <view class="focus-state">{{state}}</view>
+            </view>
+        </view>
+
+        <view class="focus-modes">
+            <view class="focus-mode {{mode === item.k ? 'on' : ''}}" wx:for="{{modes}}" wx:key="k" data-k="{{item.k}}" bindtap="pickMode">{{item.l}}</view>
+        </view>
+
+        <view class="focus-btns">
+            <view class="focus-main" bindtap="toggle">{{running ? '暂停' : '开始'}}</view>
+            <view class="focus-reset" bindtap="reset">复位</view>
+        </view>
+    </view>
+
+    <view class="focus-stats">
+        <view class="focus-stat"><view class="v">{{info.todayCount}}<text class="u">次</text></view><view class="l">今日专注</view></view>
+        <view class="focus-stat"><view class="v">{{info.todayMinutes}}<text class="u">分</text></view><view class="l">累计时长</view></view>
+        <view class="focus-stat"><view class="v">{{info.streak}}<text class="u">天</text></view><view class="l">连续打卡</view></view>
+    </view>
+
+    <view class="me-sec"><view class="t">最近专注</view><view class="more">今天</view></view>
+    <view class="card" style="margin:0 32rpx;padding:8rpx 32rpx">
+        <view class="focus-rec" wx:for="{{records}}" wx:key="id">
+            <view class="dot"></view>
+            <view class="nm ell">{{item.label}}</view>
+            <view class="mi">{{item.minutes}} 分钟</view>
+            <view class="tm">{{item.timeText}}</view>
+        </view>
+        <view class="todo-empty" wx:if="{{!records.length}}">还没有专注记录</view>
+    </view>
+
+    <view class="foot-note">离开页面计时继续 · 完成一轮自动记入今日</view>
+</view>

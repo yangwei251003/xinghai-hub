@@ -1,0 +1,87 @@
+<wxs module="f" src="/utils/fmt.wxs"></wxs>
+
+<view class="pg" style="--sb:{{statusBar}}px" wx:if="{{n}}">
+    <nav-bar title="" theme="light" solid="{{navSolid}}" overlay="{{true}}" placeholder="{{false}}" />
+
+    <view class="art-detail-cover {{n.grad}}" style="padding-top:calc({{statusBar}}px + 88rpx)">
+        <image class="wm" src="/assets/ui/{{n.type === 'file' ? 'doc' : 'sparkle'}}-w.png" />
+    </view>
+
+    <view class="art-detail-body">
+        <view class="art-detail-title">{{n.title}}</view>
+        <view class="art-detail-meta">
+            <view class="avatar xs {{n.author.avatarGrad}}">{{n.author.avatarText}}</view>
+            <text>{{n.author.name}} · {{n.author.title}}</text>
+            <view class="spacer"></view>
+            <text>{{f.rel(n.time)}}</text>
+            <text>{{n.views}} 阅读</text>
+        </view>
+
+        <view class="prose">
+            <block wx:for="{{n.body}}" wx:key="index">
+                <view wx:if="{{item.type === 'h'}}" class="th">{{item.text}}</view>
+                <view wx:elif="{{item.type === 'quote'}}" class="tq">{{item.text}}</view>
+                <view wx:elif="{{item.type === 'list'}}" class="tlist">
+                    <view class="tli" wx:for="{{item.items}}" wx:for-item="li" wx:key="*this">{{li}}</view>
+                </view>
+                <view wx:elif="{{item.type === 'img'}}" class="figure">
+                    <view class="ph {{item.grad}}">
+                        <image class="ph-ico" src="/assets/ui/camera-w.png" />
+                    </view>
+                    <view class="figcap" wx:if="{{item.caption}}">{{item.caption}}</view>
+                </view>
+                <view wx:else class="tp">{{item.text}}</view>
+            </block>
+
+            <view class="attach-box" wx:for="{{n.attachments}}" wx:key="name" bindtap="copyCode">
+                <view class="file-ext">{{item.ext}}</view>
+                <view class="flex1">
+                    <view class="file-name-full">{{item.name}}</view>
+                    <view class="file-meta">{{item.size}} · 点击预览</view>
+                </view>
+                <image class="ico" src="/assets/ui/download-brand.png" />
+            </view>
+        </view>
+
+        <view class="like-row">
+            <view class="like-btn {{n.liked ? 'on' : ''}}" bindtap="toggleLike">
+                <image class="ico-sm" src="/assets/ui/heart-{{n.liked ? 'w' : 'brand'}}.png" />
+                <text>{{n.liked ? '已点赞' : '点赞'}} {{n.likes}}</text>
+            </view>
+            <view class="like-btn" bindtap="copyCode">
+                <image class="ico-sm" src="/assets/ui/share-brand.png" />
+                <text>转发</text>
+            </view>
+        </view>
+
+        <view class="comment-head">
+            <view class="t">评论 {{n.comments.length}}</view>
+            <view class="t-xs">友善交流，实名可见</view>
+        </view>
+
+        <view class="comment-item" wx:for="{{n.comments}}" wx:key="id">
+            <view class="avatar sm {{item.user.avatarGrad}}">{{item.user.avatarText}}</view>
+            <view class="comment-main">
+                <view class="comment-name">{{item.user.name}}<text class="comment-dept">{{item.user.dept}}</text></view>
+                <view class="comment-text">{{item.text}}</view>
+                <view class="comment-foot">
+                    <text>{{f.rel(item.time)}}</text>
+                    <view class="comment-like {{item.liked ? 'on' : ''}}" data-id="{{item.id}}" bindtap="likeComment">
+                        <image class="ico-xs" src="/assets/ui/heart-{{item.liked ? 'brand' : 'soft'}}.png" />
+                        <text>{{item.likes || '点赞'}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="comment-empty" wx:if="{{!n.comments.length}}">还没有评论，来说第一句。</view>
+        <view class="comment-space"></view>
+    </view>
+
+    <view class="comment-bar">
+        <input class="chat-input" value="{{inputValue}}" bindinput="onInput" bindconfirm="send" confirm-type="send" placeholder="写下你的想法…" maxlength="140" />
+        <view class="send-btn" bindtap="send">
+            <image class="ico-sm" src="/assets/ui/arrow-w.png" />
+        </view>
+    </view>
+</view>

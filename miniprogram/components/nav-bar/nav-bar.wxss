@@ -1,0 +1,89 @@
+.nav {
+    position: fixed;
+    z-index: 90;
+    top: 0;
+    right: 0;
+    left: 0;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav.solid {
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 2rpx 0 rgba(109, 74, 255, 0.09);
+    backdrop-filter: blur(24rpx);
+}
+
+.nav-inner {
+    display: flex;
+    height: 88rpx;
+    padding: 0 28rpx;
+    align-items: center;
+}
+
+.nav-back {
+    display: flex;
+    width: 64rpx;
+    height: 64rpx;
+    margin-left: -12rpx;
+    align-items: center;
+    border-radius: 50%;
+    justify-content: center;
+}
+
+.nav-chev {
+    width: 18rpx;
+    height: 18rpx;
+    border-bottom: 4rpx solid currentColor;
+    border-left: 4rpx solid currentColor;
+    transform: rotate(45deg);
+    margin-left: 6rpx;
+}
+
+.nav-title {
+    flex: 1;
+    font-size: 30rpx;
+    font-weight: 650;
+    text-align: center;
+    letter-spacing: 0.5rpx;
+}
+
+.nav-right {
+    display: flex;
+    min-width: 64rpx;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.nav.dark {
+    color: #1a1630;
+}
+
+.nav.light {
+    color: #fff;
+}
+
+.nav.light .nav-back {
+    border: 2rpx solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.nav.light .nav-chev {
+    border-color: #fff;
+}
+
+.nav.light.solid {
+    color: #1a1630;
+}
+
+.nav.light.solid .nav-back {
+    border-color: transparent;
+    background: rgba(109, 74, 255, 0.08);
+}
+
+.nav.light.solid .nav-chev {
+    border-color: #1a1630;
+}
+
+.nav-ph {
+    width: 100%;
+}
