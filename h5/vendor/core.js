@@ -143,7 +143,17 @@
 
     /* ---------------- 活动 ---------------- */
 
+    // Registration ends at the activity start. Re-evaluate when confirming, even on a stale screen.
+    function eligibility(a) {
+        if (a.joinedByMe) return { status: 'joined', label: '已报名' };
+        if (!Number.isFinite(a.startTs) || Date.now() >= a.startTs) return { status: 'closed', label: '已截止' };
+        if (a.status !== 'open') return { status: a.status, label: a.status === 'soon' ? '即将开放' : '暂未开放' };
+        if (a.joined >= a.capacity) return { status: 'full', label: '名额已满' };
+        return { status: 'open', label: '报名中' };
+    }
+
     function activityCard(state, a) {
+        var gate = eligibility(a);
         var joined = a.joined;
         return {
             id: a.id,
@@ -159,7 +169,8 @@
             capacity: a.capacity,
             joined: joined,
             percent: Math.min(100, Math.round((joined / a.capacity) * 100)),
-            status: a.status,
+            status: gate.status,
+            statusLabel: gate.label,
             hot: a.hot,
             joinedByMe: a.joinedByMe,
             tags: a.tags,
@@ -199,8 +210,8 @@
             if (state.activities[i].id === id) a = state.activities[i];
         }
         if (!a) return { ok: false, msg: '活动不存在' };
-        if (a.joinedByMe) return { ok: false, msg: '你已经报名过了' };
-        if (a.joined >= a.capacity) return { ok: false, msg: '名额已满' };
+        var gate = eligibility(a);
+        if (gate.status !== 'open') return { ok: false, msg: gate.label };
         var u = me(state);
         a.joinedByMe = true;
         a.joined += 1;
@@ -1289,7 +1300,7 @@
     function hall(state) {
         var u = me(state);
         var ongoing = state.activities.filter(function (a) {
-            return a.status === 'open' || a.status === 'soon';
+            return a.startTs > Date.now() && (a.status === 'open' || a.status === 'soon');
         });
         var upcoming = ongoing.slice().sort(function (a, b) {
             return a.startTs - b.startTs;

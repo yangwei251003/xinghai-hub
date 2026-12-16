@@ -751,6 +751,19 @@
         return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     }
 
+    // Only fresh demo data gets relative dates. Persisted activities keep their original deadlines.
+    var firstDay = activities[0].start.slice(0, 10);
+    function demoTime(text) {
+        var days = Math.round((d(text.slice(0, 10)) - d(firstDay)) / 86400000);
+        return dateStr(days + 2) + text.slice(10);
+    }
+    activities.forEach(function (a) {
+        a.start = demoTime(a.start);
+        a.end = demoTime(a.end);
+        a.startTs = d(a.start);
+        a.endTs = d(a.end);
+    });
+
     var workbench = {
         schedules: [
             { id: 'sc_1', date: dateStr(0), start: '09:30', end: '10:15', title: '产品设计部周会', place: '12F 小会议室', type: 'meeting', color: 'g1', done: true },

@@ -83,6 +83,7 @@
                 <view class="l">报名可得积分</view>
             </view>
             <view wx:if="{{a.joinedByMe}}" class="btn btn-soft flex1">已报名 · 已加入日程</view>
+            <view wx:elif="{{a.status !== 'open'}}" class="btn btn-soft flex1">{{a.statusLabel}}</view>
             <view wx:else class="btn btn-primary flex1" bindtap="join">立即报名</view>
         </view>
     </view>

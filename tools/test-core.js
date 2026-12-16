@@ -14,6 +14,25 @@ global.wx = {
 
 const api = require(path.join(__dirname, '../miniprogram/utils/api.js'));
 
+const assert = require('node:assert/strict');
+const core = require('../miniprogram/utils/core');
+const seed = require('../miniprogram/utils/seed');
+for (const [status, change] of Object.entries({
+    soon: {status:'soon'}, full: {capacity:0}, closed: {startTs:Date.now()-1},
+    joined: {joinedByMe:true}, open: {status:'open'}
+})) {
+    const state = core.createState(seed);
+    const a = state.activities.find(a=>a.id==='act_workshop');
+    Object.assign(a,{startTs:Date.now()+3600000},change);
+    assert.equal(core.activity(state,a.id).status,status);
+    const before=JSON.stringify(state);
+    assert.equal(core.joinActivity(state,a.id).ok,status==='open');
+    if(status!=='open') assert.equal(JSON.stringify(state),before);
+    const after=JSON.stringify(state);
+    assert.equal(core.joinActivity(state,a.id).ok,false);
+    assert.equal(JSON.stringify(state),after);
+}
+
 let pass = 0;
 let fail = 0;
 

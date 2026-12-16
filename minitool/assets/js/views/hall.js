@@ -27,7 +27,7 @@
             '<div class="act-tex"></div>' +
             '<img class="act-icon" src="assets/ui/' + a.icon + '-w.png" alt="">' +
             '<div class="act-cover-top">' +
-            '<span class="tag tag-solid">' + (a.status === 'open' ? '<i class="live-dot"></i>报名中' : '即将开始') + '</span>' +
+            '<span class="tag tag-solid">' + (a.status === 'open' ? '<i class="live-dot"></i>报名中' : U.esc(a.statusLabel)) + '</span>' +
             '<span class="act-pts">+' + a.points + '<small> 积分</small></span>' +
             '</div>' +
             '<div class="act-date">' + a.dateText + '</div>' +
@@ -40,7 +40,7 @@
             '<div class="bar"><div class="bar-in" style="width:' + a.percent + '%"></div></div>' +
             '<span class="act-bar-t">' + a.joined + '/' + a.capacity + ' 人已报名</span>' +
             '</div>' +
-            '<div class="act-btn ' + (a.joinedByMe ? 'done' : '') + '">' + (a.joinedByMe ? '已报名' : '报名') + '</div>' +
+            '<div class="act-btn ' + (a.joinedByMe ? 'done' : '') + '">' + (a.status === 'open' ? '报名' : U.esc(a.statusLabel)) + '</div>' +
             '</div>' +
             '</div>' +
             '</div>'

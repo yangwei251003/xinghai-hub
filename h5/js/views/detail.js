@@ -81,7 +81,9 @@
 
                 '<div class="ad-cta">' +
                 '<div class="pts"><div class="v num">+' + a.points + '</div><div class="l">报名可得积分</div></div>' +
-                (a.joinedByMe
+                (a.status !== 'open' && !a.joinedByMe
+                    ? '<button class="btn btn-soft" style="flex:1" disabled>' + U.esc(a.statusLabel) + '</button>'
+                    : a.joinedByMe
                     ? '<button class="btn btn-soft" style="flex:1" disabled>已报名 · 已加入日程</button>'
                     : '<button class="btn btn-primary" id="join-btn" style="flex:1">立即报名</button>') +
                 '</div>' +
