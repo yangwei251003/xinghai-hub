@@ -197,6 +197,7 @@
         }
         if (!a) return null;
         var card = activityCard(state, a);
+        card.webAttendance = a.webAttendance;
         card.intro = a.intro;
         card.agenda = a.agenda;
         card.host = a.host;
@@ -204,7 +205,23 @@
         return card;
     }
 
-    function joinActivity(state, id) {
+    // Web demo uses explicit attendance. Legacy registrations never grant points again.
+    function trail(state, kind, item, delta, ref) {
+        var events = state.participation || (state.participation = []);
+        events.unshift({kind:kind,title:item.title || item.name,ref:ref || item.id,
+          time:Date.now(),delta:delta,balance:me(state).available});
+    }
+
+    function attend(state,id) {
+        var a = state.activities.find(function(x){return x.id===id;});
+        if (!a || !a.joinedByMe || a.webAttendance !== 'pending')
+            return {ok:false,msg:'没有待确认的报名'};
+        a.webAttendance='done';
+        trail(state,'模拟出席',a,0);
+        return creditActivity(state,a,true);
+    }
+
+    function joinActivity(state, id, waitForAttendance) {
         var a = null;
         for (var i = 0; i < state.activities.length; i++) {
             if (state.activities[i].id === id) a = state.activities[i];
@@ -215,6 +232,16 @@
         var u = me(state);
         a.joinedByMe = true;
         a.joined += 1;
+        if (waitForAttendance) {
+            a.webAttendance='pending';
+            trail(state,'报名',a,0);
+            return { ok:true, points:0, msg:'报名成功，待模拟出席' };
+        }
+        return creditActivity(state,a,false);
+    }
+
+    function creditActivity(state,a,web) {
+        var u=me(state);
         u.available += a.points;
         u.year += a.points;
         u.history += a.points;
@@ -223,21 +250,22 @@
         state.pointLogs.unshift({
             id: uid('pl'),
             delta: a.points,
-            reason: '报名「' + a.title + '」',
+            reason: (web?'出席「':'报名「') + a.title + '」',
             time: Date.now(),
             balance: u.available,
         });
         state.messages.unshift({
             id: uid('msg'),
             type: 'reward',
-            title: '报名成功 · +' + a.points + ' 积分',
-            body: '「' + a.title + '」已加入你的日程，活动开始前 1 天会再提醒你一次。',
+            title: (web?'出席确认 · +':'报名成功 · +') + a.points + ' 积分',
+            body: '「' + a.title + '」积分已记入本地账单。',
             time: Date.now(),
             read: false,
             link: { page: 'activity', id: a.id },
             icon: 'check',
             grad: 'g4',
         });
+        if(web) trail(state,'积分到账',a,a.points);
         return { ok: true, msg: '报名成功', points: a.points, activity: activityCard(state, a) };
     }
 
@@ -439,6 +467,7 @@
             pickup: r.pickup,
         };
         state.redemptions.unshift(rd);
+        trail(state, "兑换", r, -r.points,rd.id);
         state.pointLogs.unshift({
             id: uid('pl'),
             delta: -r.points,
@@ -1374,6 +1403,7 @@
         hall: hall,
         activities: activities,
         activity: activity,
+        attend: attend,
         joinActivity: joinActivity,
         notices: notices,
         notice: notice,

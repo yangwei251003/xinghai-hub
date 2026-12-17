@@ -218,7 +218,7 @@ const html = `<!DOCTYPE html>
     <title>星海 · 员工成长中心</title>
     <link rel="stylesheet" href="./assets/style.css" />
 </head>
-<body>
+<body data-compact>
 <div class="screen">
     <div class="stack">
         <main class="view" id="view-a"></main>
@@ -253,3 +253,6 @@ console.log('✅ minitool/ 生成完成');
 console.log('   文件数：' + files.length);
 console.log('   体积：' + (total / 1024 / 1024).toFixed(2) + ' MB');
 console.log('   入口：' + path.join(out, 'index.html'));
+
+// Keep the independent compact preview inside the Pages artifact.
+fs.cpSync(out,path.join(h5,'lite'),{recursive:true});

@@ -54,7 +54,7 @@
                 '<div class="ad-info" style="margin-top:-18px;position:relative;z-index:2">' +
                 '<div class="ad-info-row">' + U.icon('calendar', 'brand', 'ico') + '<span class="k">时间</span><span class="v">' + a.start + ' — ' + a.end + '</span></div>' +
                 '<div class="ad-info-row">' + U.icon('pin', 'brand', 'ico') + '<span class="k">地点</span><span class="v">' + U.esc(a.place) + '</span><span class="extra">地图</span></div>' +
-                '<div class="ad-info-row">' + U.icon('sparkle', 'brand', 'ico') + '<span class="k">积分</span><span class="v">报名成功即得 +' + a.points + ' 积分</span></div>' +
+                '<div class="ad-info-row">' + U.icon('sparkle', 'brand', 'ico') + '<span class="k">积分</span><span class="v">模拟出席后得 +' + a.points + ' 积分</span></div>' +
                 '<div class="ad-info-row">' + U.icon('users', 'brand', 'ico') + '<span class="k">名额</span><span class="v">' + a.joined + ' / ' + a.capacity + ' 人</span><span class="extra">' + (a.capacity - a.joined) + ' 个名额</span></div>' +
                 '</div>' +
 
@@ -74,17 +74,21 @@
                 '<span class="tag">已认证</span></div></div>' +
 
                 '<div class="ad-sec"><div class="t">参与须知</div><div class="ad-intro" style="font-size:12.5px;color:var(--ink-2)">' +
-                '<div style="display:flex;gap:8px;margin-bottom:6px">' + U.icon('check', 'brand', 'ico-xs') + '<span>报名后如需取消，请在活动开始前 24 小时操作</span></div>' +
-                '<div style="display:flex;gap:8px;margin-bottom:6px">' + U.icon('check', 'brand', 'ico-xs') + '<span>活动积分在报名成功后立即到账，取消报名将同步扣回</span></div>' +
-                '<div style="display:flex;gap:8px">' + U.icon('check', 'brand', 'ico-xs') + '<span>连续 3 次报名未到场，将影响后续活动报名优先级</span></div>' +
+                '<div style="display:flex;gap:8px;margin-bottom:6px">' + U.icon('check', 'brand', 'ico-xs') + '<span>本机演示不占用真实名额</span></div>' +
+                '<div style="display:flex;gap:8px;margin-bottom:6px">' + U.icon('check', 'brand', 'ico-xs') + '<span>报名不加分，点模拟出席后一次到账</span></div>' +
+                '<div style="display:flex;gap:8px">' + U.icon('check', 'brand', 'ico-xs') + '<span>无需定位，出席与积分仅用于流程演示</span></div>' +
                 '</div></div>' +
 
                 '<div class="ad-cta">' +
-                '<div class="pts"><div class="v num">+' + a.points + '</div><div class="l">报名可得积分</div></div>' +
+                '<div class="pts"><div class="v num">+' + a.points + '</div><div class="l">出席可得积分</div></div>' +
                 (a.status !== 'open' && !a.joinedByMe
                     ? '<button class="btn btn-soft" style="flex:1" disabled>' + U.esc(a.statusLabel) + '</button>'
+                    : a.webAttendance === 'pending'
+                    ? '<button id="attend" class="btn btn-primary" style="flex:1">模拟出席</button>'
+                    : a.webAttendance === 'done'
+                    ? '<button data-go="records" class="btn btn-primary" style="flex:1">查看事件账单</button>'
                     : a.joinedByMe
-                    ? '<button class="btn btn-soft" style="flex:1" disabled>已报名 · 已加入日程</button>'
+                    ? '<button class="btn btn-soft" style="flex:1" disabled>已报名 · 历史记录</button>'
                     : '<button class="btn btn-primary" id="join-btn" style="flex:1">立即报名</button>') +
                 '</div>' +
                 '</div>' +
@@ -94,6 +98,13 @@
 
         mount: function (root, params) {
             navSolid(root);
+            var attend = root.querySelector('#attend');
+            if(attend) attend.onclick=function(){
+                attend.disabled=true;
+                var r=XHApi.attend(params.id);
+                U.toast(r.ok?'模拟出席 · +'+r.points+' 积分':r.msg);
+                XH.refresh();
+            };
             var btn = root.querySelector('#join-btn');
             if (!btn) return;
             btn.addEventListener('click', function () {
@@ -104,7 +115,7 @@
                         '<div style="margin-top:10px;font-size:13px;color:var(--ink)">' + U.esc(a.title) + '</div>' +
                         '<div class="t-sm" style="margin-top:4px">' + a.start + ' · ' + U.esc(a.place) + '</div>' +
                         '<div class="privacy-note" style="margin-top:12px">' + U.icon('sparkle', 'soft', 'ico-xs') +
-                        '报名成功后立即获得 <b style="color:var(--brand)">+' + a.points + '</b> 积分，活动开始前 1 天会提醒你。</div>',
+                        '模拟出席后获得 <b style="color:var(--brand)">+' + a.points + '</b> 积分，报名后可直接演示。</div>',
                     actions: [
                         { label: '再看看' },
                         {
@@ -123,7 +134,7 @@
                                     }
                                     U.haptic();
                                     U.confetti();
-                                    U.toast('报名成功，+' + res.points + ' 积分已到账');
+                                    U.toast('报名成功，下一步模拟出席');
                                     XH.refresh();
                                 });
                             },

@@ -203,3 +203,20 @@ function ok(cond, label, extra) {
     console.log(`通过 ${pass} 项，失败 ${fail} 项`);
     process.exit(fail ? 1 : 0);
 })();
+
+{
+ const state=core.createState(seed);
+ const a=state.activities.find(x=>x.id==='act_workshop');
+ const start=core.hall(state).user.available;
+ assert.equal(core.attend(state,a.id).ok,false);
+ assert.equal(core.joinActivity(state,a.id,true).ok,true);
+ assert.equal(core.hall(state).user.available,start);
+ assert.equal(core.joinActivity(state,a.id,true).ok,false);
+ assert.equal(core.attend(state,a.id).ok,true);
+ assert.equal(core.attend(state,a.id).ok,false);
+ assert.equal(core.hall(state).user.available,start+a.points);
+ const r=state.rewards.find(x=>x.stock&&x.points<=start+a.points);
+ assert.equal(core.redeem(state,r.id).ok,true);
+ assert.deepEqual(state.participation.map(x=>x.kind),['兑换','积分到账','模拟出席','报名']);
+ assert.equal(state.participation[0].balance,start+a.points-r.points);
+}

@@ -4,3 +4,5 @@ node_modules/
 project.private.config.json
 .env
 .env.*
+
+/h5/lite/

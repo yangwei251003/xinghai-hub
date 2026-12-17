@@ -74,6 +74,9 @@
                   '</div>'
                 : '';
 
+            var mini=document.body.hasAttribute('data-compact');
+            var next=XHApi.raw().activities.filter(function(a){return a.startTs>Date.now()&&(a.joinedByMe||XHApi.activity(a.id).status==='open');}).sort(function(a,b){return a.startTs-b.startTs;})[0];
+            var pending=XHApi.raw().activities.filter(function(a){return a.webAttendance==='pending';})[0];
             var mot = XHApi.motivation();
 
             var hot = d.hot.length
@@ -130,12 +133,13 @@
                 '<div class="hero-stats">' +
                 statCard('可用积分', U.fmtNum(d.user.available), '', 'records') +
                 '<div class="hs-line"></div>' +
-                statCard('已报名活动', d.stats.joinedCount, '', 'records') +
+                statCard('事件账单',(XHApi.raw().participation||[]).length,'','records') +
                 '<div class="hs-line"></div>' +
-                statCard('本季度排名', d.stats.myRank, '/ ' + d.stats.totalPeople, 'leaderboard') +
+                statCard('今日待办', XHApi.wb().counts.scheduleLeft, ' 项', 'calendar') +
                 '</div>' +
                 '</div>' +
-                ann +
+                (pending?'<button class="btn btn-primary" style="width:90%;margin:12px 5%" data-go="activity" data-id="'+U.esc(pending.id)+'">待模拟出席 · '+U.esc(pending.title)+'</button>':'') +
+                (mini?'<div class="card" style="margin:12px 16px;padding:16px"><strong>下一场活动</strong>'+(next?'<button class="btn btn-soft" style="width:100%;height:auto;padding:12px" data-go="activity" data-id="'+U.esc(next.id)+'">'+U.esc(next.start)+' · '+U.esc(next.title)+'</button>':'<p>暂无可参与的活动</p>')+'</div>':ann) +
                 '<div class="cats">' +
                 cats
                     .map(function (c) {

@@ -68,9 +68,10 @@
         },
         joinActivity: function (id) {
             return later(function (s) {
-                return C.joinActivity(s, id);
+                return C.joinActivity(s, id,true);
             }, 420);
         },
+        attend: function(id){return sync(function(s){return C.attend(s,id);});},
         notices: function (channel) {
             return C.notices(load(), channel);
         },

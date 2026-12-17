@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node tools/test-core.js",
+    "design:check": "node tools/check-design.js",
     "build": "node tools/sync-core.js && node tools/build-standalone.js && node tools/build-minitool.js"
   }
 }

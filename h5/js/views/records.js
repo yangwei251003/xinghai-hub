@@ -41,6 +41,11 @@
             tab = (params && params.tab) || 'logs';
             var d = XHApi.records();
             var me = XHApi.me().user;
+            var entries = XHApi.raw().participation || [];
+            var trail = '<section aria-label="事件账单" class="card" style="margin:0 16px 16px;padding:16px;color:#252145"><strong>事件账单 · 本机模拟</strong><p style="font-size:12px;margin:6px 0">从新版报名或兑换开始记录，最近事件在上。</p>' +
+              entries.map(function(e){
+                return '<div style="display:flex;align-items:center;gap:8px;border-top:1px solid #e0dded;padding:12px 0;font-size:13px"><div style="flex:1"><strong style="color:#4c34ac">'+U.esc(e.kind)+'</strong> · '+U.esc(e.title)+'<br><small>'+U.esc(new Date(e.time).toLocaleString())+'</small></div><div style="text-align:right"><b>'+(e.delta>0?'+':'')+e.delta+'</b><br>余额 '+e.balance+'</div></div>';
+              }).join('') + (entries.length?'':'<p>在活动大厅报名后，回到详情模拟出席。</p>')+'</section>';
             var list = tab === 'logs' ? d.logs : d.redemptions;
 
             return (
@@ -55,7 +60,7 @@
                 '<span>年度累计 <b style="color:#fff">' + U.fmtNum(me.year) + '</b></span>' +
                 '</div>' +
                 '</div>' +
-                '<div class="rec-tabs">' +
+                (tab==='logs'?trail:'') + '<div class="rec-tabs">' +
                 '<div class="seg-item ' + (tab === 'logs' ? 'on' : '') + '" data-tab="logs">积分明细 ' + d.logs.length + '</div>' +
                 '<div class="seg-item ' + (tab === 'redemptions' ? 'on' : '') + '" data-tab="redemptions">兑换记录 ' + d.redemptions.length + '</div>' +
                 '</div>' +
